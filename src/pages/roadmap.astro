@@ -9,25 +9,26 @@ const snapshotShort = roadmapSnapshot.commit.slice(0, 7);
 const historyUrl = `${CORE_REPO}/commit/${roadmapSnapshot.historyCommit}`;
 const historyShort = roadmapSnapshot.historyCommit.slice(0, 7);
 // File links stay pinned to the release (CORE_COMMIT), as everywhere on the
-// site; the board below is newer than the roadmap file at that release.
+// site. docs/LANGUAGE_ROADMAP.md and docs/STRATEGY.md are the same at the
+// release and at the snapshot commit.
 const languageRoadmap = specs.languageRoadmap;
 const evolutionRules = specs.languageEvolutionRules;
 
 // The language iterations, read from docs/LANGUAGE_ROADMAP.md at the snapshot
 // commit. One gap per iteration; each runs L1 to L6 and ends in a release.
-// state: ok = released on PyPI, exp = tagged or in progress, wait = not started.
+// state: ok = released on PyPI, run = in progress, wait = not started, off = proposed.
 const iterations = [
   { code: 'I1', gap: 'G-PATH', direction: 'Safety', adds: 'Region limits: stay inside or outside a region while moving', language: '1.7', state: 'ok', status: 'Departed', when: '0.4.0 · 2026-11-17' },
   { code: 'I2', gap: 'G-ACT', direction: 'Action', adds: 'Declared actions: open, set a device, print, from the robot profile', language: '1.8', state: 'ok', status: 'Departed', when: '0.5.0 · 2026-11-17' },
   { code: 'I3', gap: 'G-CLOCK', direction: 'Reasoning', adds: 'Clock readings and times of day in conditions', language: '1.9', state: 'ok', status: 'Departed', when: '0.6.0 · 2026-11-17' },
   { code: 'I4', gap: 'G-LOOP', direction: 'Reasoning', adds: 'Missions: bounded, verified repetition with a stop condition', language: '2.0', state: 'ok', status: 'Departed', when: '0.7.0 · 2026-11-18' },
   { code: 'I5', gap: 'G-MSG', direction: 'Communication', adds: 'Waiting for, and checking, an incoming message', language: '2.1', state: 'ok', status: 'Departed', when: '0.8.0 · 2026-11-18' },
-  { code: 'I6', gap: 'G-PERCEIVE', direction: 'Perception', adds: 'More measured kinds: fill, confidence, pressure, count', language: '2.2', state: 'exp', status: 'Tagged', when: '0.9.0 · PyPI pending' },
-  { code: 'I7', gap: 'G-CHOOSE', direction: 'Perception', adds: 'Properties of robots and locations; choosing the nearest or best', language: '2.3', state: 'run', status: 'Boarding · L3', when: 'L4 build next' },
-  { code: 'I8', gap: 'G-SELF', direction: 'Autonomy', adds: "The robot's battery as a reading and condition", language: '2.4', state: 'wait', status: 'Scheduled', when: '—' },
+  { code: 'I6', gap: 'G-PERCEIVE', direction: 'Perception', adds: 'More measured kinds: fill, confidence, pressure, count', language: '2.2', state: 'ok', status: 'Departed', when: '0.9.0 · 2026-11-18' },
+  { code: 'I7', gap: 'G-CHOOSE', direction: 'Perception', adds: 'Properties of robots and locations; choosing the nearest or best', language: '2.3', state: 'ok', status: 'Departed', when: '0.10.0 · 2026-11-24' },
+  { code: 'I8', gap: 'G-SELF', direction: 'Autonomy', adds: "The robot's battery as a reading and condition", language: '2.4', state: 'ok', status: 'Departed', when: '0.11.0 · 2026-11-29' },
   { code: 'I9', gap: 'G-CALC', direction: 'Reasoning', adds: 'Minimal arithmetic, counting and text built from values', language: '2.5', state: 'wait', status: 'Scheduled', when: '—' },
   { code: 'I10', gap: 'G-CONC', direction: 'Cooperation', adds: 'Several robots acting at the same time', language: '2.6', state: 'wait', status: 'Scheduled', when: '—' },
-  { code: 'I11+', gap: 'I11 to I20', direction: 'Several', adds: 'People nearby, force limits, triggers, shifts, teaching, quality, categories, prediction, negotiation, shared spaces', language: '2.7 to 3.0', state: 'off', status: 'Proposed', when: '—' },
+  { code: 'I11+', gap: 'I11 to I20', direction: 'Several', adds: 'Triggers and dates, force limits, people nearby, teaching, prediction, and four gaps no activity needs yet', language: '2.7 to 2.16', state: 'off', status: 'Ranked', when: '—' },
 ];
 
 const cycle = [
@@ -42,7 +43,7 @@ const cycle = [
 
 <Base
   title="Vision & Roadmap"
-  description="RoboLang's research direction, how the language evolves one gap at a time, its development status on 24 November 2026 and the horizons it is working through. Nothing on this page runs on a robot."
+  description={`RoboLang's research direction, how the language evolves one gap at a time, its development status on ${roadmapSnapshot.date} and the horizons it is working through. Nothing on this page runs on a robot.`}
 >
   <PageHead slot="head" index="05" label="Vision & Roadmap" title="Vision & roadmap">
     Where RoboLang is trying to go, and how that differs from what you can install today.
@@ -91,7 +92,7 @@ const cycle = [
       <strong>gap</strong>. A gap gets syntax only when benchmark tasks prove that today's language
       cannot express it, and the order of the gaps is generated from the atlas, not chosen by hand
       (<a href={evolutionRules}>rules</a>, <a href={languageRoadmap}>language roadmap</a> as of
-      release <code>{CORE_RELEASE_TAG}</code>; the board below is newer).
+      release <code>{CORE_RELEASE_TAG}</code>).
     </p>
     <p>
       One gap per <strong>iteration</strong>. Each iteration runs the same six steps, each approved by
@@ -152,8 +153,8 @@ const cycle = [
     </div>
     <p class="board-foot">
       <span>
-        Departed: on PyPI · Tagged: released on GitHub, PyPI upload pending · Boarding: in progress ·
-        I11 to I20 are proposals until the research confirms them
+        Departed: on PyPI · Scheduled: not started · I11 to I20 were ranked on 24 November 2026 from
+        the activity atlas and are not started
       </span>
       <a class="signal" href={languageRoadmap}>Language roadmap →</a>
     </p>
@@ -161,12 +162,12 @@ const cycle = [
 
   <div class="prose">
     <p>
-      <strong>Where I7 stands.</strong> Decision record 0045, choosing at run time, was
-      <a href={roadmapSnapshot.decision0045}>approved</a> on 18 November 2026: choosing by position and
-      straight-line distance, <code>delegate</code> accepting choices made before the first action, and
-      choices inside missions. Its
-      benchmark set 12 "choose" is being pre-registered (L3). The build of RoboLang 2.3 (L4) starts
-      once the owner freezes that set. Nothing of 2.3 is implemented yet.
+      <strong>Where the iterations stand.</strong> Iterations I1 to I8 are closed. I7, choosing at run
+      time (decision 0045), was accepted on 24 November 2026 with one recorded exception, and is in
+      release <a href={roadmapSnapshot.release0100}>0.10.0</a>. I8, the robot's own state (decision
+      0048), was accepted on 29 November 2026 on benchmark set 13 with errata R10 and R11, every bound
+      met, and is in release <a href={roadmapSnapshot.release0110}>0.11.0</a>. Releases 0.9.0 to 0.11.0 are
+      all on PyPI. I9 (G-CALC) and I10 (G-CONC) are not started.
     </p>
 
     <h2 id="status">Development status, {roadmapSnapshot.date}</h2>
@@ -228,7 +229,20 @@ const cycle = [
               Ed25519 signatures (<code>robolang[ed25519]</code>); physical mode stays disabled
               (<code>A731</code>).
             </td>
-            <td><strong>Released</strong> in 0.4.0 to {versions.distribution}, 2026-11-17 to 2026-11-18</td>
+            <td><strong>Released</strong> in 0.4.0 to 0.8.0, 2026-11-17 to 2026-11-18</td>
+          </tr>
+          <tr>
+            <th scope="row">Language 2.2 to 2.4</th>
+            <td>
+              Iterations I6 to I8 above: more measured kinds (2.2), choosing at run time (2.3) and the
+              robot's own charge (2.4). Each was accepted on its own pre-registered benchmark set (11, 12
+              and 13); 2.3 with one recorded exception.
+            </td>
+            <td>
+              <strong>Released</strong> in <a href={roadmapSnapshot.release090}>0.9.0</a>,
+              <a href={roadmapSnapshot.release0100}>0.10.0</a> and
+              <a href={roadmapSnapshot.release0110}>0.11.0</a>, 2026-11-18, 2026-11-24 and 2026-11-29
+            </td>
           </tr>
         </tbody>
       </table>
@@ -245,23 +259,6 @@ const cycle = [
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <th scope="row"><a href={roadmapSnapshot.lang22}>Language {roadmapSnapshot.pendingLanguage}</a></th>
-            <td>
-              More measured kinds: <code>fill</code> and <code>confidence</code> in <code>%</code>,
-              <code>pressure</code> and <code>count</code> (iteration I6).
-            </td>
-            <td>
-              <strong>Delivered</strong> and <a href={roadmapSnapshot.release090}>accepted</a>
-              2026-11-18, tagged <code>v{roadmapSnapshot.pendingRelease}</code>. The PyPI upload waits for
-              the owner's approval
-            </td>
-          </tr>
-          <tr>
-            <th scope="row"><a href={roadmapSnapshot.decision0045Draft}>Language 2.3</a></th>
-            <td>Choosing robots and locations at run time (iteration I7).</td>
-            <td>Decision <strong>approved</strong> 2026-11-18; benchmark set being pre-registered (L3). Not built</td>
-          </tr>
           <tr>
             <th scope="row"><a href={roadmapSnapshot.h3Acceptance}>ROS 2 backend in physics simulation</a></th>
             <td>
@@ -282,8 +279,10 @@ const cycle = [
               place, and goal verdicts from the robot's own observations (decision 0046).
             </td>
             <td>
-              <strong>Delivered</strong>, simulation only. Phases 1 to 3
-              (<a href={roadmapSnapshot.g1Phase3}>phase 3</a>) done 2026-11-19 to 2026-11-22
+              <strong>Delivered</strong>, simulation only. Phases 1 to 4 done; phase 4, the acceptance run, was
+              <a href={roadmapSnapshot.g1Phase4}>accepted by the owner</a> on 2026-11-29: in run 6, 40 of 42
+              runs succeeded, 60 of 60 goal checks agreed with the oracle and there was no false success.
+              Physical execution stays unauthorized
             </td>
           </tr>
           <tr>
@@ -293,6 +292,20 @@ const cycle = [
               run only at milestones, so no prompt or model is tuned on them.
             </td>
             <td>Rules and writers' brief merged 2026-11-22. Set not yet frozen</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href={roadmapSnapshot.decision0047}>Low-energy bench pilot</a></th>
+            <td>
+              The first physical runs, planned as an OpenManipulator-X on a bench, limited by its own
+              energy rather than by RoboLang (decision 0047).
+            </td>
+            <td>
+              Decision <strong>approved</strong> 2026-11-29. Steps 1 and 2 done
+              (<a href={roadmapSnapshot.benchSteps}>pull request</a>): a bench safety case draft, not
+              signed, a measurement sheet template and authorization 0.2. Physical execution is not
+              authorized: <code>A731</code> stays until the owner signs the bench safety case and a cell
+              configuration
+            </td>
           </tr>
           <tr>
             <th scope="row">Physical robots</th>
@@ -412,14 +425,16 @@ const cycle = [
               <strong>Current horizon</strong>, started 2026-11-12: a robot-independent
               <a href={roadmapSnapshot.safetyCase}>safety case draft</a> and hazard list, and the
               <a href={roadmapSnapshot.decision0038}>physical-mode authorization design</a> built in
-              simulation. Physical mode is not authorized
+              simulation. Since then the humanoid backend was accepted in simulation (2026-11-29) and the
+              low-energy bench pilot was approved (2026-11-29, <a href={roadmapSnapshot.decision0047}>decision
+              0047</a>). Physical mode is not authorized
             </td>
           </tr>
         </tbody>
       </table>
     </div>
     <p>
-      Language versions ({versions.language} released, {roadmapSnapshot.pendingLanguage} tagged) name the
+      Language versions ({versions.language}) name the
       syntax of <code>.rob</code> files and are separate from the milestones above, and both are
       separate from the distribution version of the Python package; see
       <a href="/get-started/#versions">the version numbers</a>.
