@@ -1,8 +1,9 @@
 // Example programs and the output of the real `robolang` command for each.
 //
-// Every output below was captured by running distribution 0.8.0 as published
-// on PyPI, in a checkout of rokorobot/RoboLang at the commit pinned in facts.ts
-// (tag v0.8.0). Do not edit an output
+// Every output below was captured by running distribution 0.11.0 as published
+// on PyPI (a fresh virtual environment, `pip install robolang==0.11.0`), in a
+// checkout of rokorobot/RoboLang at the commit pinned in facts.ts (tag
+// v0.11.0). Do not edit an output
 // by hand: re-run the command and paste the result. Two kinds of display
 // change are allowed, and each is labelled where it is shown: JSON line breaks
 // condensed (keys, values and their order unchanged), and a run record cut
@@ -91,7 +92,7 @@ export const pickAndPlaceJson = `{
   ]
 }`;
 
-export const versionOutput = `robolang 0.8.0 (language 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0 and 2.1, IR schema 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8 and 1.9, mission IR 1.0 and 1.1)`;
+export const versionOutput = `robolang 0.11.0 (language 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.1, 2.2, 2.3 and 2.4, IR schema 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10, 1.11 and 1.12, mission IR 1.0, 1.1, 1.2, 1.3 and 1.4)`;
 
 /** Standard error of `robolang simulate` with tests/fixtures/simulation/worlds/base.json. */
 export const pickAndPlaceSimulate = `examples/pick_and_place.rob:5:23: warning[W401]: 'max_speed' has no unit; write 'm/s' or 'rad/s'. A unitless limit is deprecated and is never treated as an enforced limit
@@ -1003,6 +1004,357 @@ export const shiftRecord = `{
       "t_end_ms": "35000",
       "state": "SUCCEEDED",
       "until": "true"
+    }
+  ]
+}`;
+
+/** tests/fixtures/v2.2/valid/fill_below_a_quarter.rob in the core repository, unchanged. */
+export const fillSource = `// RoboLang v2.2 fixture: valid
+// expect: ok
+// why: a fill is compared in % (K1, K2)
+
+robolang 2.2;
+
+task t(robot r, object shelf, location aisle, sensor cam, sensor tag) {
+    goal { robot_at r aisle; }
+    plan {
+        move r to aisle;
+        measure r fill of shelf using cam as level;
+        if level < 25 % { communicate r to "lead" with "restock shelf_a"; }
+    }
+}`;
+
+/** Output of `robolang validate` for tests/fixtures/v2.2/valid/fill_below_a_quarter.rob. */
+export const fillValidate = `tests/fixtures/v2.2/valid/fill_below_a_quarter.rob: valid RoboLang 2.2 (1 task)
+Validation covers the text of the program only. It does not make a task safe to run on a robot.`;
+
+/** fill_world.json, written for the website; not a file in the core repository. */
+export const fillWorld = `{
+  "world_schema": "robolang.sim.world",
+  "world_schema_version": "1.7",
+  "locations": [
+    "dock",
+    "aisle"
+  ],
+  "robots": {
+    "amr1": {
+      "ready": true,
+      "location": "dock",
+      "gripper": false,
+      "max_speed": [
+        {
+          "value": "1",
+          "unit": "m/s"
+        }
+      ]
+    }
+  },
+  "objects": {
+    "shelf_a": {
+      "present": true,
+      "location": "aisle",
+      "properties": {
+        "fill": {
+          "value": "20",
+          "unit": "%"
+        }
+      }
+    }
+  },
+  "sensors": {
+    "cam1": {
+      "robot": "amr1",
+      "available": true,
+      "measures": {
+        "fill": {
+          "unit": "%",
+          "uncertainty": "2",
+          "contact": false
+        }
+      }
+    },
+    "tag1": {
+      "robot": "amr1",
+      "available": true
+    }
+  },
+  "tasks": {}
+}`;
+
+/** Standard error of `robolang simulate` with fill_world.json and --bind. */
+export const fillSimulate = `simulation only: run sim-1d72342d02d720244a1a701427783888979381da57e614549676893cea707ade: SUCCEEDED`;
+
+/** Selected top-level fields of the run record; each step is cut down to its index, status and reading. */
+export const fillRecord = `{
+  "run_record_schema_version": "1.10",
+  "state": "SUCCEEDED",
+  "steps": [
+    {
+      "index": 1,
+      "status": "succeeded",
+      "reading": null
+    },
+    {
+      "index": 2,
+      "status": "succeeded",
+      "reading": {
+        "subject": "shelf_a",
+        "kind": "fill",
+        "value": "20",
+        "unit": "%",
+        "uncertainty": "2",
+        "sensor": "cam1",
+        "t_ms": "0"
+      }
+    },
+    {
+      "index": 3,
+      "status": "succeeded",
+      "reading": null
+    },
+    {
+      "index": 4,
+      "status": "succeeded",
+      "reading": null
+    }
+  ]
+}`;
+
+/** tests/fixtures/v2.3/valid/nearest_of_a_list_and_a_goal_that_names_it.rob in the core repository, unchanged. */
+export const chooseSource = `// RoboLang v2.3 fixture: valid
+// expect: ok
+// why: the statement, a goal that names the chosen robot (C1, C7)
+
+robolang 2.3;
+
+task send_tugger(robot a, robot b, location handoff) {
+    goal { robot_at t handoff; }
+    plan {
+        choose robot t from (a, b) where robot_ready t nearest to handoff else { fail "no tugger is free"; }
+        move t to handoff;
+        communicate t to "ops" with "tugger sent";
+    }
+}`;
+
+/** Output of `robolang validate` for tests/fixtures/v2.3/valid/nearest_of_a_list_and_a_goal_that_names_it.rob. */
+export const chooseValidate = `tests/fixtures/v2.3/valid/nearest_of_a_list_and_a_goal_that_names_it.rob: valid RoboLang 2.3 (1 task)
+Validation covers the text of the program only. It does not make a task safe to run on a robot.`;
+
+/** choose_world.json, written for the website; not a file in the core repository. */
+export const chooseWorld = `{
+  "world_schema": "robolang.sim.world",
+  "world_schema_version": "1.8",
+  "locations": [
+    {
+      "id": "handoff",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bay_a",
+      "position": [
+        30,
+        0
+      ]
+    },
+    {
+      "id": "bay_b",
+      "position": [
+        10,
+        0
+      ]
+    }
+  ],
+  "robots": {
+    "tug1": {
+      "ready": true,
+      "location": "bay_a",
+      "gripper": false,
+      "max_speed": [
+        {
+          "value": "1",
+          "unit": "m/s"
+        }
+      ]
+    },
+    "tug2": {
+      "ready": true,
+      "location": "bay_b",
+      "gripper": false,
+      "max_speed": [
+        {
+          "value": "1",
+          "unit": "m/s"
+        }
+      ]
+    }
+  },
+  "tasks": {}
+}`;
+
+/** Standard error of `robolang simulate` with choose_world.json and --bind. */
+export const chooseSimulate = `simulation only: run sim-b6cff610ec577649647f6206c81074308715ab8f0045d2b8baff64793607683b: SUCCEEDED`;
+
+/** Selected top-level fields of the run record; each step is cut down to its index and status. */
+export const chooseRecord = `{
+  "run_record_schema_version": "1.11",
+  "state": "SUCCEEDED",
+  "choices": [
+    {
+      "step": "1",
+      "type": "robot",
+      "name": "t",
+      "candidates": [
+        "tug1",
+        "tug2"
+      ],
+      "excluded": [],
+      "order": {
+        "mode": "nearest",
+        "reference": "handoff",
+        "distances_squared": [
+          {
+            "entity": "tug1",
+            "m2": "900"
+          },
+          {
+            "entity": "tug2",
+            "m2": "100"
+          }
+        ]
+      },
+      "kept": [
+        "tug2",
+        "tug1"
+      ],
+      "chosen": "tug2",
+      "t_ms": "0"
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "status": "succeeded"
+    },
+    {
+      "index": 2,
+      "status": "not_run"
+    },
+    {
+      "index": 3,
+      "status": "succeeded"
+    },
+    {
+      "index": 4,
+      "status": "succeeded"
+    }
+  ]
+}`;
+
+/** tests/fixtures/v2.4/valid/charge_below_a_threshold_then_dock.rob in the core repository, unchanged. */
+export const chargeSource = `// RoboLang v2.4 fixture: valid
+// expect: ok
+// why: A charge read once, compared in an if; both branches have their own goal.
+
+robolang 2.4;
+
+task round_or_dock(robot r, location dock, location stop_c) {
+    plan {
+        measure r charge as c;
+        if c < 25 % {
+            goal { robot_at r dock; }
+            move r to dock;
+            communicate r to "lead" with "spot1 is docked";
+        } else {
+            goal { robot_at r stop_c; }
+            move r to stop_c;
+        }
+    }
+}`;
+
+/** Output of `robolang validate` for tests/fixtures/v2.4/valid/charge_below_a_threshold_then_dock.rob. */
+export const chargeValidate = `tests/fixtures/v2.4/valid/charge_below_a_threshold_then_dock.rob: valid RoboLang 2.4 (1 task)
+Validation covers the text of the program only. It does not make a task safe to run on a robot.`;
+
+/** charge_world.json, written for the website; not a file in the core repository. */
+export const chargeWorld = `{
+  "world_schema": "robolang.sim.world",
+  "world_schema_version": "1.9",
+  "locations": [
+    "dock",
+    "stop_c"
+  ],
+  "robots": {
+    "spot1": {
+      "ready": true,
+      "location": "stop_c",
+      "gripper": false,
+      "max_speed": [
+        {
+          "value": "1",
+          "unit": "m/s"
+        }
+      ],
+      "charge": {
+        "value": "18",
+        "unit": "%",
+        "uncertainty": "1"
+      }
+    }
+  },
+  "tasks": {}
+}`;
+
+/** Standard error of `robolang simulate` with charge_world.json and --bind. */
+export const chargeSimulate = `simulation only: run sim-573928dc83e9c26ff145a1827ab7545207182fc334d0eeb02d9ae356465df22d: SUCCEEDED`;
+
+/** Selected top-level fields of the run record; each step is cut down to its index, status and reading. */
+export const chargeRecord = `{
+  "run_record_schema_version": "1.12",
+  "state": "SUCCEEDED",
+  "decisions": [
+    {
+      "step": "2",
+      "condition_result": "true",
+      "branch": "then",
+      "t_ms": "0"
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "status": "succeeded",
+      "reading": {
+        "subject": "spot1",
+        "kind": "charge",
+        "value": "18",
+        "unit": "%",
+        "uncertainty": "1",
+        "sensor": "robot",
+        "t_ms": "0"
+      }
+    },
+    {
+      "index": 2,
+      "status": "succeeded",
+      "reading": null
+    },
+    {
+      "index": 3,
+      "status": "succeeded",
+      "reading": null
+    },
+    {
+      "index": 4,
+      "status": "succeeded",
+      "reading": null
+    },
+    {
+      "index": 5,
+      "status": "not_run",
+      "reading": null
     }
   ]
 }`;

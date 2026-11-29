@@ -8,7 +8,7 @@ import Base from '../layouts/Base.astro';
 
 <Base
   title="Examples"
-  description="Valid and invalid RoboLang task files: goals, branching, failure handlers, measured values, region limits, declared actions, clock readings, missions and incoming messages, with symbolic simulations, goal delegation and the Core 0.1 reference simulation, each shown with the real output of the robolang command."
+  description="Valid and invalid RoboLang task files: goals, branching, failure handlers, measured values, region limits, declared actions, clock readings, missions, incoming messages, more measured kinds, choosing at run time and the robot's own charge, with symbolic simulations, goal delegation and the Core 0.1 reference simulation, each shown with the real output of the robolang command."
 >
   <PageHead slot="head" index="04" label="Examples" title="Examples">
     Task files and what the tools say about them. Every output on this page was produced by the real <code>robolang</code> command, distribution {versions.distribution}.
@@ -366,6 +366,102 @@ import Base from '../layouts/Base.astro';
       mission ended <code>completed</code>, well before its bound of 12. A world with no channels has
       no message service: there, <code>message_received</code> is unknown and fails closed. The rules
       are in the <a href={specs.language21}>language 2.1 specification</a>.
+    </p>
+
+    <h2 id="later-2">More kinds, choosing and the robot's own charge (2.2 to 2.4)</h2>
+    <p>
+      One file for each version, from the core repository's tests, unchanged. Each validates as shown
+      and runs in the symbolic simulator against a world file written for this page. The run records
+      are cut down to the fields that show the new feature.
+    </p>
+
+    <h3 id="more-kinds">More measured kinds (2.2)</h3>
+    <p>
+      <code>measure</code> also reads <code>fill</code> and <code>confidence</code> in <code>%</code>,
+      <code>pressure</code> and <code>count</code>. A reading near a threshold is unknown and fails
+      closed, as in 1.6.
+    </p>
+    <CodeBlock lang="rob" code={ex.fillSource} label="tests/fixtures/v2.2/valid/fill_below_a_quarter.rob" />
+    <CodeBlock code={ex.fillValidate} label="Output of robolang validate (exit status 0)" />
+    <p>
+      This world file, written for this page, has a shelf that is 20 % full and a camera that measures
+      <code>fill</code> with an uncertainty of 2 %:
+    </p>
+    <CodeBlock lang="json" code={ex.fillWorld} label="fill_world.json" />
+    <CodeBlock
+      lang="bash"
+      code="robolang simulate tests/fixtures/v2.2/valid/fill_below_a_quarter.rob --world fill_world.json --bind r=amr1 shelf=shelf_a aisle=aisle cam=cam1 tag=tag1"
+    />
+    <CodeBlock code={ex.fillSimulate} label="Standard error (exit status 0)" />
+    <CodeBlock
+      lang="json"
+      code={ex.fillRecord}
+      label="Standard output: selected fields of the run record, each step cut down to its index, status and reading"
+    />
+    <p>
+      Step 2 read 20 % with an uncertainty of 2 %, which is below the 25 % threshold, so step 4 sent the
+      message. The rules are in the <a href={specs.language22}>language 2.2 specification</a>.
+    </p>
+
+    <h3 id="choosing">Choosing at run time (2.3)</h3>
+    <p>
+      <code>choose</code> binds a name to one robot, object or location when the job runs: from a list
+      (or <code>objects at</code> a place, or <code>robots</code>), with an optional condition on world
+      facts and an optional order, nearest or farthest by straight-line distance. Its
+      <code>else</code> must end in <code>fail</code>, and the name can be used in the goal.
+    </p>
+    <CodeBlock lang="rob" code={ex.chooseSource} label="tests/fixtures/v2.3/valid/nearest_of_a_list_and_a_goal_that_names_it.rob" />
+    <CodeBlock code={ex.chooseValidate} label="Output of robolang validate (exit status 0)" />
+    <p>
+      This world file, written for this page, gives each location a position: two ready robots, one 30
+      and one 10 away from <code>handoff</code>.
+    </p>
+    <CodeBlock lang="json" code={ex.chooseWorld} label="choose_world.json" />
+    <CodeBlock
+      lang="bash"
+      code="robolang simulate tests/fixtures/v2.3/valid/nearest_of_a_list_and_a_goal_that_names_it.rob --world choose_world.json --bind a=tug1 b=tug2 handoff=handoff"
+    />
+    <CodeBlock code={ex.chooseSimulate} label="Standard error (exit status 0)" />
+    <CodeBlock
+      lang="json"
+      code={ex.chooseRecord}
+      label="Standard output: selected fields of the run record, each step cut down to its index and status"
+    />
+    <p>
+      The run record keeps each choice: the candidates, those excluded, the order and the robot chosen,
+      here <code>tug2</code>, the nearer one. Step 2, the <code>fail</code> of the <code>else</code>, did
+      not run. The rules are in the <a href={specs.language23}>language 2.3 specification</a>.
+    </p>
+
+    <h3 id="own-charge">The robot's own charge (2.4)</h3>
+    <p>
+      <code>measure r charge as c;</code> reads a robot's battery charge in <code>%</code> and binds it. It
+      is compared with <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> or <code>&gt;=</code> against
+      a literal in <code>%</code>; an unknown charge, or an uncertainty interval that holds the threshold,
+      makes the comparison unknown and fails closed. RoboLang does not replace the robot's own low-battery
+      protection, which always takes precedence.
+    </p>
+    <CodeBlock lang="rob" code={ex.chargeSource} label="tests/fixtures/v2.4/valid/charge_below_a_threshold_then_dock.rob" />
+    <CodeBlock code={ex.chargeValidate} label="Output of robolang validate (exit status 0)" />
+    <p>
+      In this world file, written for this page, the robot's charge is declared as 18 % with an
+      uncertainty of 1 %. A charge changes only by scheduled events, and this world has none.
+    </p>
+    <CodeBlock lang="json" code={ex.chargeWorld} label="charge_world.json" />
+    <CodeBlock
+      lang="bash"
+      code="robolang simulate tests/fixtures/v2.4/valid/charge_below_a_threshold_then_dock.rob --world charge_world.json --bind r=spot1 dock=dock stop_c=stop_c"
+    />
+    <CodeBlock code={ex.chargeSimulate} label="Standard error (exit status 0)" />
+    <CodeBlock
+      lang="json"
+      code={ex.chargeRecord}
+      label="Standard output: selected fields of the run record, each step cut down to its index, status and reading"
+    />
+    <p>
+      The reading is 18 %, below 25 %, so the decision took the <code>then</code> branch: the simulated
+      robot moved to the dock and sent its message, and the second <code>move</code> did not run. The
+      rules are in the <a href={specs.language24}>language 2.4 specification</a>.
     </p>
 
     <h2 id="delegate">Delegating a goal (experimental)</h2>
