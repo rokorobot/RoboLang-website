@@ -1,9 +1,9 @@
 // Example programs and the output of the real `robolang` command for each.
 //
-// Every output below was captured by running distribution 0.11.0 as published
-// on PyPI (a fresh virtual environment, `pip install robolang==0.11.0`), in a
+// Every output below was captured by running distribution 0.15.0 as published
+// on PyPI (a fresh virtual environment, `pip install robolang==0.15.0`), in a
 // checkout of rokorobot/RoboLang at the commit pinned in facts.ts (tag
-// v0.11.0). Do not edit an output
+// v0.15.0). Do not edit an output
 // by hand: re-run the command and paste the result. Two kinds of display
 // change are allowed, and each is labelled where it is shown: JSON line breaks
 // condensed (keys, values and their order unchanged), and a run record cut
@@ -92,7 +92,7 @@ export const pickAndPlaceJson = `{
   ]
 }`;
 
-export const versionOutput = `robolang 0.11.0 (language 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.1, 2.2, 2.3 and 2.4, IR schema 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10, 1.11 and 1.12, mission IR 1.0, 1.1, 1.2, 1.3 and 1.4)`;
+export const versionOutput = `robolang 0.15.0 (language 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7 and 2.8, IR schema 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 1.12, 1.13, 1.14 and 1.15, mission IR 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7 and 1.8)`;
 
 /** Standard error of `robolang simulate` with tests/fixtures/simulation/worlds/base.json. */
 export const pickAndPlaceSimulate = `examples/pick_and_place.rob:5:23: warning[W401]: 'max_speed' has no unit; write 'm/s' or 'rad/s'. A unitless limit is deprecated and is never treated as an enforced limit
@@ -1355,6 +1355,426 @@ export const chargeRecord = `{
       "index": 5,
       "status": "not_run",
       "reading": null
+    }
+  ]
+}`;
+
+/** tests/fixtures/v2.5/valid/every_twenty_minutes_for_two_hours.rob in the core repository, unchanged. */
+export const triggerSource = `// RoboLang v2.5 fixture: valid
+// expect: ok
+// why: A time trigger with no from and a duration: the first run starts with the mission (T2, T5).
+
+robolang 2.5;
+
+task round(robot r, location base, location ward) {
+    goal { robot_at r base; }
+    plan { move r to ward; wait for 5 min; move r to base; }
+}
+
+mission every_twenty(robot r, location base, location ward) {
+    repeat for at most 120 min, every 20 min {
+        run round(r, base, ward);
+    };
+}`;
+
+/** Output of `robolang validate` for tests/fixtures/v2.5/valid/every_twenty_minutes_for_two_hours.rob. */
+export const triggerValidate = `tests/fixtures/v2.5/valid/every_twenty_minutes_for_two_hours.rob: valid RoboLang 2.5 (1 task, 1 mission)
+Validation covers the text of the program only. It does not make a task safe to run on a robot.`;
+
+/** clock_world.json, written for the website; not a file in the core repository. */
+export const clockWorld = `{
+  "world_schema": "robolang.sim.world",
+  "world_schema_version": "1.9",
+  "locations": [
+    "base",
+    "ward"
+  ],
+  "robots": {
+    "amr1": {
+      "ready": true,
+      "location": "base",
+      "gripper": false,
+      "max_speed": [
+        {
+          "value": "1",
+          "unit": "m/s"
+        }
+      ]
+    }
+  },
+  "clock": {
+    "start": "2026-12-08T22:30:00",
+    "zone": "Europe/Prague"
+  },
+  "tasks": {}
+}`;
+
+/** Standard error of `robolang simulate` (exit status 0). */
+export const triggerSimulate = `simulation only: mission run sim-f738dc4e9df7da9be379a6e7b2fd877e0f76442e092cd0cbb580759d7135d289: bounded (duration_bound; 6 task runs, 6 verified)`;
+
+/** Selected top-level fields of the mission record; each run is cut down to its index, trigger, times and state. */
+export const triggerRecord = `{
+  "mission_record_schema_version": "1.5",
+  "outcome": "bounded",
+  "ended_by": "duration_bound",
+  "runs_started": 6,
+  "runs_verified": 6,
+  "missed": [],
+  "end_t_ms": "7200000",
+  "runs": [
+    {
+      "index": 1,
+      "started_by": {
+        "kind": "tick",
+        "t_ms": "0"
+      },
+      "t_start_ms": "0",
+      "t_end_ms": "300000",
+      "state": "SUCCEEDED"
+    },
+    {
+      "index": 2,
+      "started_by": {
+        "kind": "tick",
+        "t_ms": "1200000"
+      },
+      "t_start_ms": "1200000",
+      "t_end_ms": "1500000",
+      "state": "SUCCEEDED"
+    },
+    {
+      "index": 3,
+      "started_by": {
+        "kind": "tick",
+        "t_ms": "2400000"
+      },
+      "t_start_ms": "2400000",
+      "t_end_ms": "2700000",
+      "state": "SUCCEEDED"
+    },
+    {
+      "index": 4,
+      "started_by": {
+        "kind": "tick",
+        "t_ms": "3600000"
+      },
+      "t_start_ms": "3600000",
+      "t_end_ms": "3900000",
+      "state": "SUCCEEDED"
+    },
+    {
+      "index": 5,
+      "started_by": {
+        "kind": "tick",
+        "t_ms": "4800000"
+      },
+      "t_start_ms": "4800000",
+      "t_end_ms": "5100000",
+      "state": "SUCCEEDED"
+    },
+    {
+      "index": 6,
+      "started_by": {
+        "kind": "tick",
+        "t_ms": "6000000"
+      },
+      "t_start_ms": "6000000",
+      "t_end_ms": "6300000",
+      "state": "SUCCEEDED"
+    }
+  ]
+}`;
+
+/** tests/fixtures/v2.6/valid/a_sum_of_two_readings.rob in the core repository, unchanged. */
+export const calcSource = `// RoboLang v2.6 fixture: valid
+// expect: ok
+// why: A sum of two readings of one kind: the total is a mass (C2).
+
+robolang 2.6;
+
+task t(robot r, object a, object b, sensor s, location l) {
+    goal { robot_at r l; }
+    plan {
+        move r to l;
+        measure r mass of a using s as wa;
+        measure r mass of b using s as wb;
+        let total = wa + wb;
+        communicate r to "dock" with total;
+    }
+}`;
+
+/** Output of `robolang validate` for tests/fixtures/v2.6/valid/a_sum_of_two_readings.rob. */
+export const calcValidate = `tests/fixtures/v2.6/valid/a_sum_of_two_readings.rob: valid RoboLang 2.6 (1 task)
+Validation covers the text of the program only. It does not make a task safe to run on a robot.`;
+
+/** calc_world.json, written for the website; not a file in the core repository. */
+export const calcWorld = `{
+  "world_schema": "robolang.sim.world",
+  "world_schema_version": "1.9",
+  "locations": [
+    "dock",
+    "scale"
+  ],
+  "robots": {
+    "arm1": {
+      "ready": true,
+      "location": "dock",
+      "gripper": true,
+      "max_speed": [
+        {
+          "value": "1",
+          "unit": "m/s"
+        }
+      ]
+    }
+  },
+  "objects": {
+    "case_1": {
+      "present": true,
+      "location": "scale",
+      "properties": {
+        "mass": {
+          "value": "2.4",
+          "unit": "kg"
+        }
+      }
+    },
+    "case_2": {
+      "present": true,
+      "location": "scale",
+      "properties": {
+        "mass": {
+          "value": "3.1",
+          "unit": "kg"
+        }
+      }
+    }
+  },
+  "sensors": {
+    "scale1": {
+      "robot": "arm1",
+      "available": true,
+      "measures": {
+        "mass": {
+          "unit": "kg",
+          "uncertainty": "0.05",
+          "contact": true
+        }
+      }
+    }
+  },
+  "tasks": {}
+}`;
+
+/** Standard error of `robolang simulate` (exit status 0). */
+export const calcSimulate = `simulation only: run sim-1f5d9479310648e604b0617547575256719f4baae459151f0f58504ecfea2511: SUCCEEDED`;
+
+/** Selected top-level fields of the run record; each step is cut down to its index, status and computed value. */
+export const calcRecord = `{
+  "run_record_schema_version": "1.13",
+  "state": "SUCCEEDED",
+  "steps": [
+    {
+      "index": 1,
+      "status": "succeeded",
+      "computed": null
+    },
+    {
+      "index": 2,
+      "status": "succeeded",
+      "computed": null
+    },
+    {
+      "index": 3,
+      "status": "succeeded",
+      "computed": null
+    },
+    {
+      "index": 4,
+      "status": "succeeded",
+      "computed": {
+        "expression": "wa + wb",
+        "inputs": [
+          {
+            "name": "wa",
+            "subject": "case_1",
+            "kind": "mass",
+            "value": "2.4",
+            "unit": "kg",
+            "uncertainty": "0.05",
+            "sensor": "scale1",
+            "t_ms": "0"
+          },
+          {
+            "name": "wb",
+            "subject": "case_2",
+            "kind": "mass",
+            "value": "3.1",
+            "unit": "kg",
+            "uncertainty": "0.05",
+            "sensor": "scale1",
+            "t_ms": "0"
+          }
+        ],
+        "value": "5.5",
+        "unit": "kg",
+        "uncertainty": "0.1",
+        "known": true
+      }
+    },
+    {
+      "index": 5,
+      "status": "succeeded",
+      "computed": null
+    }
+  ]
+}`;
+
+/** tests/fixtures/v2.7/valid/a_wait_until_tomorrow_morning.rob in the core repository, unchanged. */
+export const dateSource = `// RoboLang v2.7 fixture: valid
+// expect: ok
+// why: A day in front of a time: tomorrow 06:00 is the start day plus 1 (D1).
+
+robolang 2.7;
+
+task scan(robot r, location dock) {
+    goal { robot_at r dock; }
+    plan {
+        wait until clock_time >= tomorrow 06:00 timeout 1600 min else { fail "06:00 did not come"; }
+        move r to dock;
+    }
+}`;
+
+/** Output of `robolang validate` for tests/fixtures/v2.7/valid/a_wait_until_tomorrow_morning.rob. */
+export const dateValidate = `tests/fixtures/v2.7/valid/a_wait_until_tomorrow_morning.rob: valid RoboLang 2.7 (1 task)
+Validation covers the text of the program only. It does not make a task safe to run on a robot.`;
+
+/** Standard error of `robolang simulate` (exit status 0). */
+export const dateSimulate = `simulation only: run sim-9b04538ef91a0128831fe4a1270e7ac418a077d59a8ee0b6785eaa1a8ccd100a: SUCCEEDED`;
+
+/** Selected top-level fields of the run record; each step is cut down to its index, status and times. */
+export const dateRecord = `{
+  "run_record_schema_version": "1.14",
+  "state": "SUCCEEDED",
+  "end_t_ms": "27000000",
+  "steps": [
+    {
+      "index": 1,
+      "status": "succeeded",
+      "t_start_ms": "0",
+      "t_end_ms": "27000000"
+    },
+    {
+      "index": 2,
+      "status": "not_run",
+      "t_start_ms": null,
+      "t_end_ms": null
+    },
+    {
+      "index": 3,
+      "status": "succeeded",
+      "t_start_ms": "27000000",
+      "t_end_ms": "27000000"
+    }
+  ]
+}`;
+
+/** tests/fixtures/v2.8/valid/a_handoff_waits_for_the_object.rob in the core repository, unchanged. */
+export const togetherSource = `// RoboLang v2.8 fixture: valid
+// expect: ok
+// why: two branches share an object as a handoff: the second waits for it first (P3).
+
+robolang 2.8;
+
+task t(robot a, robot b, object o, location l, location m, location n) {
+    goal { object_at o l; }
+    plan {
+        together {
+            move a to m; grasp a o; move a to n; place a o at n;
+        } and {
+            move b to n;
+            wait until object_at o n timeout 300 s else { fail "it did not come"; }
+            grasp b o; move b to l; place b o at l;
+        }
+    }
+}`;
+
+/** Output of `robolang validate` for tests/fixtures/v2.8/valid/a_handoff_waits_for_the_object.rob. */
+export const togetherValidate = `tests/fixtures/v2.8/valid/a_handoff_waits_for_the_object.rob: valid RoboLang 2.8 (1 task)
+Validation covers the text of the program only. It does not make a task safe to run on a robot.`;
+
+/** Standard error of `robolang simulate` (exit status 0). */
+export const togetherSimulate = `simulation only: run sim-fde8d1b3e2b656d6d095665258d14134b701e484e7660570f4907205f84c60f2: SUCCEEDED`;
+
+/** Selected top-level fields of the run record; each together block is cut down to its step, status and branches, each branch to its number, robot, outcome and timeline, each timeline entry to its index, kind and status. */
+export const togetherRecord = `{
+  "run_record_schema_version": "1.15",
+  "state": "SUCCEEDED",
+  "together": [
+    {
+      "step": 1,
+      "status": "succeeded",
+      "branches": [
+        {
+          "branch": 1,
+          "robot": "arm1",
+          "outcome": "completed",
+          "timeline": [
+            {
+              "index": 2,
+              "kind": "move",
+              "status": "succeeded"
+            },
+            {
+              "index": 3,
+              "kind": "grasp",
+              "status": "succeeded"
+            },
+            {
+              "index": 4,
+              "kind": "move",
+              "status": "succeeded"
+            },
+            {
+              "index": 5,
+              "kind": "place",
+              "status": "succeeded"
+            }
+          ]
+        },
+        {
+          "branch": 2,
+          "robot": "amr1",
+          "outcome": "completed",
+          "timeline": [
+            {
+              "index": 6,
+              "kind": "move",
+              "status": "succeeded"
+            },
+            {
+              "index": 7,
+              "kind": "wait_until",
+              "status": "succeeded"
+            },
+            {
+              "index": 9,
+              "kind": "grasp",
+              "status": "succeeded"
+            },
+            {
+              "index": 10,
+              "kind": "move",
+              "status": "succeeded"
+            },
+            {
+              "index": 11,
+              "kind": "place",
+              "status": "succeeded"
+            }
+          ]
+        }
+      ]
     }
   ]
 }`;
