@@ -557,6 +557,87 @@ a.button.secondary:hover {
   color: var(--ink);
 }
 
+button.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--signal);
+  background: var(--signal);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+button.button:hover {
+  background: var(--paper-ink);
+  border-color: var(--paper-ink);
+}
+
+/* ---- Contact form ---------------------------------------------------------- */
+.contact-form {
+  display: grid;
+  gap: 1.25rem 1.5rem;
+  margin-top: 2rem;
+  max-width: 44rem;
+}
+
+.contact-form .field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.contact-form label {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--paper-ink);
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  background: var(--ink-2);
+  border: 1px solid var(--line-ink);
+  color: var(--paper-ink);
+  font: inherit;
+  border-radius: 0;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color: var(--signal);
+}
+
+.contact-form .form-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--mute);
+}
+
+@media (min-width: 48rem) {
+  .contact-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-form .field--wide {
+    grid-column: 1 / -1;
+  }
+}
+
 /* ---- Home: hero ---------------------------------------------------------- */
 .hero {
   padding-block: 3rem 1rem;
@@ -849,6 +930,70 @@ a.button.secondary:hover {
 
 .section .sh h2 {
   font-size: clamp(3rem, 1.6rem + 5vw, 6.5rem);
+}
+
+/* Proven in simulation: headline results. */
+.stats {
+  display: grid;
+  gap: 1px;
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  background: var(--line-ink);
+  border: 1px solid var(--line-ink);
+}
+
+.stats li {
+  margin: 0;
+  padding: 1.5rem 1.25rem 1.25rem;
+  background: var(--ink-2);
+}
+
+.stats p {
+  margin: 0;
+}
+
+.stat-num {
+  font-family: var(--font-cond);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: clamp(3rem, 2rem + 3vw, 4.5rem);
+  line-height: 0.9;
+  color: var(--paper-ink);
+}
+
+.stat-label {
+  margin-top: 0.6rem !important;
+  color: var(--paper-ink);
+  font-size: 0.875rem;
+}
+
+.stats .syslabel {
+  margin-top: 0.75rem;
+}
+
+.stats a {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--signal);
+}
+
+.proven-foot {
+  border: 1px solid var(--line-ink);
+  border-top: 0;
+}
+
+@media (min-width: 48rem) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /* Vision: the layer between AI and the physical world. */

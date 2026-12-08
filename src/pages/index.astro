@@ -1,7 +1,7 @@
 ---
 import CodeBlock from '../components/CodeBlock.astro';
 import { handoverSimulate, handoverSource, handoverValidate } from '../data/examples';
-import { CORE_REPO, LICENSE_NAME, PYPI_URL, milestone, specs, versions } from '../data/facts';
+import { CORE_REPO, LICENSE_NAME, PYPI_URL, milestone, roadmapSnapshot, specs, versions } from '../data/facts';
 import Base from '../layouts/Base.astro';
 
 // The run board replays examples/handover.rob step by step. The rows are the
@@ -70,8 +70,8 @@ const capabilities = [
 ---
 
 <Base
-  title="RoboLang: a common language for robotic tasks"
-  description="RoboLang is an open-source, robot-independent language for robotic tasks. Declare a goal, validate the task, and run it in a deterministic symbolic simulation that succeeds only when the goal is verified."
+  title="RoboLang: One language. Any robot."
+  description="RoboLang is an open-source, robot-independent task language for physical AI. Declare a goal, validate the task, and verify the outcome in deterministic simulation."
 >
   <section slot="head" class="hero" aria-labelledby="hero-title">
     <div class="wrap">
@@ -177,10 +177,54 @@ const capabilities = [
       <div class="vision-foot">
         <p class="lede">
           RoboLang is being developed as an open, robot-independent infrastructure layer for specifying,
-          validating and verifying robotic tasks across AI systems and robotic platforms.
+          validating and verifying robotic tasks across AI systems and robotic platforms. It complements
+          robot controllers, motion planners, ROS 2 and vision-language-action models; it does not
+          replace them.
         </p>
         <a class="signal" href="/roadmap/">Explore the vision &amp; roadmap →</a>
       </div>
+    </section>
+
+    <section class="section proven" aria-labelledby="proven">
+      <p class="gate">Proven in simulation</p>
+      <div class="sh">
+        <h2 id="proven">Built. Tested. <span class="signal">Verified.</span></h2>
+        <p class="lede">
+          The same <code>.rob</code> tasks and goals run in the symbolic simulator that ships on PyPI
+          and in three physics-simulation backends in the core repository, where goals are checked
+          from the robot's own observations.
+        </p>
+      </div>
+      <ul class="stats">
+        <li>
+          <p class="stat-num">25/25</p>
+          <p class="stat-label">Core interoperability cases passed</p>
+          <p class="syslabel">Gate 2 · clean-room Core 0.2 implementation · 2026-11-10</p>
+          <a href={roadmapSnapshot.gate2Runs}>Evidence →</a>
+        </li>
+        <li>
+          <p class="stat-num">51/51</p>
+          <p class="stat-label">Goal checks agreed with an independent oracle</p>
+          <p class="syslabel">ROS 2 · MoveIt · Gazebo · 2026-10-31</p>
+          <a href={roadmapSnapshot.h3Acceptance}>Evidence →</a>
+        </li>
+        <li>
+          <p class="stat-num">60/60</p>
+          <p class="stat-label">Humanoid goal checks, no false success</p>
+          <p class="syslabel">Unitree G1 · MuJoCo · 2026-11-29</p>
+          <a href={roadmapSnapshot.g1Phase4}>Evidence →</a>
+        </li>
+        <li>
+          <p class="stat-num">10/10</p>
+          <p class="stat-label">Whole-body walking runs passed</p>
+          <p class="syslabel">NVIDIA Isaac OS · Unitree G1 · 2026-12-07</p>
+          <a href={roadmapSnapshot.isaacPhase3}>Evidence →</a>
+        </li>
+      </ul>
+      <p class="board-foot proven-foot">
+        <span>Project acceptance results on pre-defined test sets, in simulation. Not hardware tests or safety certification.</span>
+        <a class="signal" href="/roadmap/#status">Development status →</a>
+      </p>
     </section>
 
     <section class="section" aria-labelledby="how">
@@ -188,8 +232,8 @@ const capabilities = [
       <div class="sh">
         <h2 id="how">How a task flies</h2>
         <p class="lede">
-          Every stage is deterministic, and each one can stop a malformed or unreachable task with a
-          clear message.
+          Every stage is deterministic, and each one can stop a malformed task, or one that would
+          certainly fail in its world, with a clear message.
         </p>
       </div>
       <div class="problem">
@@ -322,8 +366,8 @@ const capabilities = [
         </div>
         <p class="board-foot">
           <span>
-            Future: real transports, independent implementations, physical robots and richer world models.
-            None of these is in the package.
+            Next: network transports, third-party implementations, richer world models and the first
+            physical robots, each behind its own gate.
           </span>
           <a class="signal" href="/roadmap/">Vision &amp; roadmap →</a>
         </p>
@@ -333,16 +377,18 @@ const capabilities = [
     <section class="section" aria-labelledby="limitations">
       <p class="gate">Gate 04</p>
       <div class="sh">
-        <h2 id="limitations">What it does not do</h2>
-        <p class="lede">These limits are deliberate for the developer preview. Please read them before you start.</p>
+        <h2 id="limitations">Scope of the preview</h2>
+        <p class="lede">What the developer preview covers today, and what stays out of scope until it is earned. Please read this before you start.</p>
       </div>
       <dl class="rules">
         <div>
           <dt>Robot execution <span class="light light--off">Not available</span></dt>
           <dd>
-            <strong>It does not run tasks on robots.</strong> Nothing in the supported package moves a
+            <strong>It does not run tasks on robots.</strong> Nothing in the installed package moves a
             robot. <code>simulate</code> and <code>arch02</code> track symbolic facts only: no motion
-            planning, kinematics, collisions or physics.
+            planning, kinematics, collisions or physics. The physics backends in the core repository run
+            in simulators only. Physical execution is the project's current horizon, behind a safety case
+            and the owner's authorization.
           </dd>
         </div>
         <div>
@@ -360,39 +406,40 @@ const capabilities = [
         <div>
           <dt>Interoperability <span class="light light--exp">Experimental</span></dt>
           <dd>
-            <strong>It is not a robot protocol.</strong> Core {versions.core} are drafts, exercised in
-            simulation only. An independent Core 0.2 implementation passed the Gate 2
-            interoperability test on {milestone.date}, through a test binding between processes. There is
-            no network transport. Signatures are simulation-only by default; real Ed25519 signatures are
+            <strong>Experimental message contracts.</strong> Core 0.1 (approved 2026-10-27) and Core 0.2
+            (frozen 2026-10-30) define what AI agents and robots exchange, exercised in simulation. A
+            clean-room Core 0.2 implementation, written by a separate AI coding agent from the frozen
+            specification alone, passed the Gate 2 interoperability test on {milestone.date}, through a
+            test binding between processes. There is no network transport yet. Signatures are simulation-only by default; real Ed25519 signatures are
             an optional extra (<code>robolang[ed25519]</code>). A valid Core message is never permission
             to operate a robot. See the <a href={specs.core}>Core 0.1</a> and
             <a href={specs.core02}>Core 0.2</a> specifications.
           </dd>
         </div>
         <div>
-          <dt>ROS 2 <span class="light light--off">Not supported</span></dt>
+          <dt>ROS 2 <span class="light light--exp">Simulation backend</span></dt>
           <dd>
-            <strong>The installed package has no ROS 2 integration.</strong> A separate, experimental
-            ROS 2 backend runs <code>.rob</code> tasks in the Gazebo physics simulator in the core
-            repository's CI; it is not part of <code>pip install robolang</code> and never drives
+            <strong>An experimental ROS 2 backend, separate from the package.</strong> It runs
+            <code>.rob</code> tasks through ROS 2 and MoveIt in the Gazebo physics simulator, in the core
+            repository's CI. It is not part of <code>pip install robolang</code> and never drives
             hardware. See the <a href="/roadmap/#status">roadmap</a>. The early v1 prototype is kept as
             historical source, never validated and not supported; its ROS 2 adapter was removed.
           </dd>
         </div>
         <div>
-          <dt>AI generation <span class="light light--off">Not included</span></dt>
+          <dt>AI generation <span class="light light--exp">Bring your own model</span></dt>
           <dd>
-            <strong>It does not generate tasks with AI.</strong> The language is designed to be easy
-            for language models to write, and the core repository benchmarks how well models write
-            it, but no model is included. The planners in <code>delegate</code> and
+            <strong>Designed for tasks written by AI.</strong> The language is built to be easy for
+            language models to write, and the core repository benchmarks how well models write it. No
+            model is bundled: use your own. The planners in <code>delegate</code> and
             <code>arch02</code> are scripted stubs.
           </dd>
         </div>
         <div>
-          <dt>Release <span class="light light--exp">Alpha</span></dt>
+          <dt>Release <span class="light light--exp">Developer preview</span></dt>
           <dd>
-            <strong>It is an alpha.</strong> Version {versions.distribution} is published on PyPI.
-            Details may change between versions.
+            <strong>Actively developed, open source.</strong> Version {versions.distribution} is published
+            on PyPI as an alpha. Details may change between versions.
           </dd>
         </div>
       </dl>
@@ -404,13 +451,14 @@ const capabilities = [
         <h2 id="who">Who it is for</h2>
         <div>
           <p class="lede">
-            Robotics developers, ROS 2 engineers and researchers who want to experiment with a checkable
-            task format, including as a target for tasks written by language models. Feedback on the
+            Robotics developers, ROS 2 engineers, AI teams and researchers who want a checkable task
+            format, including as a target for tasks written by language models. Feedback on the
             language and the tools is the main thing the project needs right now.
           </p>
           <div class="actions">
             <a class="button" href="/get-started/">Install and try it →</a>
             <a class="button secondary" href="/contribute/">Give feedback</a>
+            <a class="button secondary" href="/contact/">Partner with us</a>
           </div>
         </div>
       </div>

@@ -1,0 +1,78 @@
+---
+import PageHead from '../components/PageHead.astro';
+import Base from '../layouts/Base.astro';
+
+// Handled by Netlify Forms: the static form below is detected at deploy time,
+// and each submission is stored in the site's Netlify dashboard. No JavaScript.
+const interests = [
+  'Investment',
+  'Robotics manufacturer or integrator',
+  'AI company',
+  'Research institution',
+  'Other',
+];
+---
+
+<Base
+  title="Partner with us"
+  description="Investors, robotics manufacturers, AI companies and research institutions: tell us how you would like to work with RoboLang."
+>
+  <PageHead slot="head" index="07" label="Contact" title="Partner with us">
+    For investors, robotics manufacturers, AI companies and research institutions.
+  </PageHead>
+
+  <div class="prose">
+    <p>
+      RoboLang is building the missing layer of physical AI: one checked task language between AI
+      systems and robots. We are looking for partners to fund it, integrate it with robot platforms,
+      generate tasks with it and test it in research. Tell us who you are and what you have in mind,
+      and we will reply by email.
+    </p>
+    <p>
+      For a bug or a question about the language, please open an issue instead: see
+      <a href="/contribute/">Contribute</a>.
+    </p>
+
+    <form
+      class="contact-form"
+      name="partner"
+      method="POST"
+      action="/contact/thanks/"
+      data-netlify="true"
+      netlify-honeypot="website"
+    >
+      <input type="hidden" name="form-name" value="partner" />
+      <p hidden>
+        <label>Leave this empty: <input name="website" /></label>
+      </p>
+      <div class="field">
+        <label for="cf-name">Name</label>
+        <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="200" />
+      </div>
+      <div class="field">
+        <label for="cf-email">Email</label>
+        <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+      </div>
+      <div class="field">
+        <label for="cf-org">Organization</label>
+        <input id="cf-org" name="organization" type="text" autocomplete="organization" maxlength="200" />
+      </div>
+      <div class="field">
+        <label for="cf-interest">I am interested in</label>
+        <select id="cf-interest" name="interest" required>
+          {interests.map((i) => <option value={i}>{i}</option>)}
+        </select>
+      </div>
+      <div class="field field--wide">
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" rows="6" required maxlength="5000"></textarea>
+      </div>
+      <p class="form-note field--wide">
+        We use these details only to reply to you. They are stored with our website host, Netlify.
+      </p>
+      <div class="field--wide">
+        <button class="button" type="submit">Send →</button>
+      </div>
+    </form>
+  </div>
+</Base>

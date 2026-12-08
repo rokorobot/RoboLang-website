@@ -201,4 +201,5 @@ export const nav = [
   { href: '/examples/', label: 'Examples' },
   { href: '/roadmap/', label: 'Vision & Roadmap' },
   { href: '/contribute/', label: 'Contribute' },
+  { href: '/contact/', label: 'Partner' },
 ] as const;
