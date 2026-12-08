@@ -849,6 +849,11 @@ a.button.secondary:hover {
 }
 
 /* Vision: the layer between AI and the physical world. */
+.vision-link {
+  margin: 1rem 0 0;
+  font-size: 0.8125rem;
+}
+
 .vision-claim {
   margin: 1.5rem 0 0;
   max-width: 44rem;
