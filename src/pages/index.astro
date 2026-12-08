@@ -28,7 +28,7 @@ const steps = [
 const capabilities = [
   {
     code: 'WR', name: 'Write', command: 'robolang reference', state: 'ok', status: 'Available',
-    text: `Languages ${versions.language}: goals (1.3), branching (1.4), failure handlers (1.5), measured values (1.6), region limits (1.7), declared actions (1.8), clock readings (1.9), missions (2.0), incoming messages (2.1), more measured kinds (2.2), choosing at run time (2.3) and the robot's own charge (2.4).`,
+    text: `Languages ${versions.language}: goals (1.3), branching (1.4), failure handlers (1.5), measured values (1.6), region limits (1.7), declared actions (1.8), clock readings (1.9), missions (2.0), incoming messages (2.1), more measured kinds (2.2), choosing at run time (2.3), the robot's own charge (2.4), mission triggers (2.5), calculation and text (2.6), dates and days (2.7) and robots acting at the same time (2.8).`,
     href: '/reference/', link: 'Reference',
   },
   {
@@ -291,7 +291,7 @@ const capabilities = [
         <p class="lede">
           Distribution {versions.distribution} is on <a href={PYPI_URL}>PyPI</a>. It installs one
           command, <code>robolang</code>, needs Python {versions.pythonMinimum} or newer and has no other
-          dependencies. Nothing it does reaches a robot.
+          dependencies, except <code>tzdata</code> on Windows. Nothing it does reaches a robot.
         </p>
       </div>
       <div class="board">

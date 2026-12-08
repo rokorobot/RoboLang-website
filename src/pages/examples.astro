@@ -8,7 +8,7 @@ import Base from '../layouts/Base.astro';
 
 <Base
   title="Examples"
-  description="Valid and invalid RoboLang task files: goals, branching, failure handlers, measured values, region limits, declared actions, clock readings, missions, incoming messages, more measured kinds, choosing at run time and the robot's own charge, with symbolic simulations, goal delegation and the Core 0.1 reference simulation, each shown with the real output of the robolang command."
+  description="Valid and invalid RoboLang task files: goals, branching, failure handlers, measured values, region limits, declared actions, clock readings, missions, incoming messages, more measured kinds, choosing at run time, the robot's own charge, mission triggers, calculation, dates and robots acting at the same time, with symbolic simulations, goal delegation and the Core 0.1 reference simulation, each shown with the real output of the robolang command."
 >
   <PageHead slot="head" index="04" label="Examples" title="Examples">
     Task files and what the tools say about them. Every output on this page was produced by the real <code>robolang</code> command, distribution {versions.distribution}.
@@ -462,6 +462,120 @@ import Base from '../layouts/Base.astro';
       The reading is 18 %, below 25 %, so the decision took the <code>then</code> branch: the simulated
       robot moved to the dock and sent its message, and the second <code>move</code> did not run. The
       rules are in the <a href={specs.language24}>language 2.4 specification</a>.
+    </p>
+
+    <h2 id="later-3">Triggers, calculation, dates and robots together (2.5 to 2.8)</h2>
+    <p>
+      One file for each version, from the core repository's tests, unchanged. Each validates as shown
+      and runs in the symbolic simulator against a world file written for this page, or
+      <code>examples/world.json</code>. The records are cut down to the fields that show the new
+      feature.
+    </p>
+
+    <h3 id="triggers">Mission triggers (2.5)</h3>
+    <p>
+      A mission's <code>repeat</code> can take one trigger after its bounds. <code>every 20 min</code>
+      starts a run when the mission starts and then every 20 minutes, until the bound of 120 minutes.
+      Each trigger starts one bounded run, never an open-ended one.
+    </p>
+    <CodeBlock lang="rob" code={ex.triggerSource} label="tests/fixtures/v2.5/valid/every_twenty_minutes_for_two_hours.rob" />
+    <CodeBlock code={ex.triggerValidate} label="Output of robolang validate (exit status 0)" />
+    <p>
+      This world file, written for this page, gives the world a clock: it starts at 22:30 on
+      8 December 2026 in Prague. The 2.7 example below uses it too.
+    </p>
+    <CodeBlock lang="json" code={ex.clockWorld} label="clock_world.json" />
+    <CodeBlock
+      lang="bash"
+      code="robolang simulate tests/fixtures/v2.5/valid/every_twenty_minutes_for_two_hours.rob --mission every_twenty --world clock_world.json --bind r=amr1 base=base ward=ward"
+    />
+    <CodeBlock code={ex.triggerSimulate} label="Standard error (exit status 0)" />
+    <CodeBlock
+      lang="json"
+      code={ex.triggerRecord}
+      label="Standard output: selected fields of the mission record, each run cut down to its index, trigger, times and state"
+    />
+    <p>
+      Six runs, one per tick, each five minutes long and each verified; the mission ended on its
+      duration bound. The rules are in the <a href={specs.language25}>language 2.5 specification</a>.
+    </p>
+
+    <h3 id="calculation">Calculation and text (2.6)</h3>
+    <p>
+      <code>let</code> computes a value from readings. <code>+</code> and <code>-</code> take values of
+      one kind with exact units, and the uncertainty is carried along, so a comparison it cannot decide
+      fails closed.
+    </p>
+    <CodeBlock lang="rob" code={ex.calcSource} label="tests/fixtures/v2.6/valid/a_sum_of_two_readings.rob" />
+    <CodeBlock code={ex.calcValidate} label="Output of robolang validate (exit status 0)" />
+    <p>
+      In this world file, written for this page, two cases weigh 2.4 kg and 3.1 kg, and the robot's
+      scale reads mass with an uncertainty of 0.05 kg.
+    </p>
+    <CodeBlock lang="json" code={ex.calcWorld} label="calc_world.json" />
+    <CodeBlock
+      lang="bash"
+      code="robolang simulate tests/fixtures/v2.6/valid/a_sum_of_two_readings.rob --world calc_world.json --bind r=arm1 a=case_1 b=case_2 s=scale1 l=scale"
+    />
+    <CodeBlock code={ex.calcSimulate} label="Standard error (exit status 0)" />
+    <CodeBlock
+      lang="json"
+      code={ex.calcRecord}
+      label="Standard output: selected fields of the run record, each step cut down to its index, status and computed value"
+    />
+    <p>
+      Step 4 records the expression, both inputs and the result: 5.5 kg, with the two uncertainties
+      added to 0.1 kg. Step 5 sent that value on. The rules are in the
+      <a href={specs.language26}>language 2.6 specification</a>.
+    </p>
+
+    <h3 id="dates">Dates and days (2.7)</h3>
+    <p>
+      A day can stand in front of a time: <code>tomorrow 06:00</code>, <code>+4d 08:00</code> or
+      <code>friday 08:30</code>. It is resolved in the zone of the world's clock, so a change to or from
+      summer time is handled, and a local time that does not exist that day fails closed.
+    </p>
+    <CodeBlock lang="rob" code={ex.dateSource} label="tests/fixtures/v2.7/valid/a_wait_until_tomorrow_morning.rob" />
+    <CodeBlock code={ex.dateValidate} label="Output of robolang validate (exit status 0)" />
+    <CodeBlock
+      lang="bash"
+      code="robolang simulate tests/fixtures/v2.7/valid/a_wait_until_tomorrow_morning.rob --world clock_world.json --bind r=amr1 dock=base"
+    />
+    <CodeBlock code={ex.dateSimulate} label="Standard error (exit status 0)" />
+    <CodeBlock
+      lang="json"
+      code={ex.dateRecord}
+      label="Standard output: selected fields of the run record, each step cut down to its index, status and times"
+    />
+    <p>
+      The clock starts at 22:30, so the wait lasted 7.5 hours (27,000,000 ms) until 06:00 the next
+      day. Step 2, the <code>fail</code> of the timeout, did not run. The rules are in the
+      <a href={specs.language27}>language 2.7 specification</a>.
+    </p>
+
+    <h3 id="together">Robots acting at the same time (2.8)</h3>
+    <p>
+      <code>together {'{ … }'} and {'{ … }'}</code> runs 2 to 8 branches on one clock, one robot per
+      branch. An object passes between branches only as a handoff: every later branch waits until the
+      object is in place before it touches it. A failing branch stops the others at their next step.
+    </p>
+    <CodeBlock lang="rob" code={ex.togetherSource} label="tests/fixtures/v2.8/valid/a_handoff_waits_for_the_object.rob" />
+    <CodeBlock code={ex.togetherValidate} label="Output of robolang validate (exit status 0)" />
+    <CodeBlock
+      lang="bash"
+      code="robolang simulate tests/fixtures/v2.8/valid/a_handoff_waits_for_the_object.rob --world examples/world.json --bind a=arm1 b=amr1 o=box1 l=table m=shelf n=handoff"
+    />
+    <CodeBlock code={ex.togetherSimulate} label="Standard error (exit status 0)" />
+    <CodeBlock
+      lang="json"
+      code={ex.togetherRecord}
+      label="Standard output: selected fields of the run record, the block cut down to its step, status and branches, each branch to its number, robot, outcome and timeline, each entry to its index, kind and status"
+    />
+    <p>
+      The record keeps each branch's own timeline. The arm brought the box to the handoff; the mobile
+      robot waited for it there, then carried it to the table, and the goal was verified. Step 8, the
+      <code>fail</code> of the wait's timeout, did not run. The rules are in the
+      <a href={specs.language28}>language 2.8 specification</a>.
     </p>
 
     <h2 id="delegate">Delegating a goal (experimental)</h2>
