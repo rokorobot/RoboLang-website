@@ -851,6 +851,70 @@ a.button.secondary:hover {
   font-size: clamp(3rem, 1.6rem + 5vw, 6.5rem);
 }
 
+/* Proven in simulation: headline results. */
+.stats {
+  display: grid;
+  gap: 1px;
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  background: var(--line-ink);
+  border: 1px solid var(--line-ink);
+}
+
+.stats li {
+  margin: 0;
+  padding: 1.5rem 1.25rem 1.25rem;
+  background: var(--ink-2);
+}
+
+.stats p {
+  margin: 0;
+}
+
+.stat-num {
+  font-family: var(--font-cond);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: clamp(3rem, 2rem + 3vw, 4.5rem);
+  line-height: 0.9;
+  color: var(--paper-ink);
+}
+
+.stat-label {
+  margin-top: 0.6rem !important;
+  color: var(--paper-ink);
+  font-size: 0.875rem;
+}
+
+.stats .syslabel {
+  margin-top: 0.75rem;
+}
+
+.stats a {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--signal);
+}
+
+.proven-foot {
+  border: 1px solid var(--line-ink);
+  border-top: 0;
+}
+
+@media (min-width: 48rem) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 /* Vision: the layer between AI and the physical world. */
 .vision-link {
   margin: 1rem 0 0;

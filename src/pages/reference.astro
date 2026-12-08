@@ -231,10 +231,10 @@ import Base from '../layouts/Base.astro';
   <div class="prose">
     <p>
       Core defines what AI agents and robots exchange, separately from the <code>.rob</code> language.
-      Core {versions.core} are drafts, implemented as per-message checks and exercised in simulation
-      only, by <code>export-goal</code>, <code>delegate</code> and the reference simulation. Core
-      {versions.coreDefault} is the default; <code>--core 0.2</code> opts in. An independent Core 0.2
-      implementation passed the Gate 2 interoperability test on {milestone.date}. Core is not a
+      Core 0.1 (approved 2026-10-27) and Core 0.2 (frozen 2026-10-30) are experimental contracts,
+      implemented as per-message checks and exercised in simulation, by <code>export-goal</code>, <code>delegate</code> and the reference simulation. Core
+      {versions.coreDefault} is the default; <code>--core 0.2</code> opts in. A clean-room Core 0.2
+      implementation, written by a separate AI coding agent from the frozen specification alone, passed the Gate 2 interoperability test on {milestone.date}. Core is not a
       network protocol, and a valid Core document is never permission to operate a robot.
     </p>
   </div>
@@ -371,7 +371,8 @@ import Base from '../layouts/Base.astro';
       The language specifications define what a well-formed task file is, and the simulation
       specification defines how a task runs against a symbolic world. Neither defines how a named
       location becomes a motion or how a safety limit is enforced on a robot. Those semantics are not
-      specified or implemented. Validation covers the text of the program only.
+      specified or implemented. <code>validate</code> checks the text of the program; with
+      <code>--world</code> it also reports failures a run would certainly hit in that world.
     </p>
   </div>
 </Base>

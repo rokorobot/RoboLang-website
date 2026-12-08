@@ -27,7 +27,7 @@ import Base from '../layouts/Base.astro';
     <h2>Requirements</h2>
     <ul>
       <li>Python {versions.pythonMinimum} or newer</li>
-      <li>Git, to get the example files</li>
+      <li>Git, optional: only for the repository's example files</li>
     </ul>
     <p>
       The package has no runtime dependencies, except <code>tzdata</code> on Windows. It is tested on Ubuntu and Windows with Python 3.11
@@ -40,6 +40,8 @@ import Base from '../layouts/Base.astro';
       <a href="https://docs.python.org/3/library/venv.html">virtual environment</a> is recommended.
     </p>
     <CodeBlock lang="bash" code="python -m pip install robolang" />
+    <p>To follow this page exactly, pin the release it was written for:</p>
+    <CodeBlock lang="bash" code={`python -m pip install robolang==${versions.distribution}`} />
     <p>
       The example files and test worlds used below are in the repository. Check out the release tag so
       they match the installed version:
@@ -278,8 +280,9 @@ import Base from '../layouts/Base.astro';
         checks, the goal bridge and the reference simulation, behind the eight commands
         <code>reference</code>, <code>example</code>, <code>validate</code>, <code>inspect</code>,
         <code>simulate</code>, <code>export-goal</code>, <code>delegate</code> and <code>arch02</code>.
-        The repository also contains the experimental ROS 2 / Gazebo backend, which is not installed,
-        and an older v1 prototype interpreter, kept as historical source and not supported. The
+        The repository also contains three experimental physics-simulation backends, which are not
+        installed: ROS 2 with MoveIt in Gazebo, a Unitree G1 humanoid in MuJoCo, and NVIDIA Isaac OS
+        whole-body control. It also keeps an older v1 prototype interpreter, kept as historical source and not supported. The
         <a href={specs.readme}>core README</a> explains the split.
       </p>
     </div>

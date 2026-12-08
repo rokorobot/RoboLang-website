@@ -45,7 +45,7 @@ const cycle = [
 
 <Base
   title="Vision & Roadmap"
-  description={`RoboLang's research direction, how the language evolves one gap at a time, its development status on ${roadmapSnapshot.date} and the horizons it is working through. Nothing on this page runs on a robot.`}
+  description={`RoboLang's research direction, how the language evolves one gap at a time, its development status on ${roadmapSnapshot.date} and the horizons it is working through.`}
 >
   <PageHead slot="head" index="05" label="Vision & Roadmap" title="Vision & roadmap">
     Where RoboLang is trying to go, and how that differs from what you can install today.
@@ -56,8 +56,8 @@ const cycle = [
       <p>
         <strong>Plans and features are marked apart.</strong> Stages marked Released are in the
         package on PyPI; stages marked Delivered are in the core repository but not yet on PyPI.
-        Nothing on this page runs on a robot, enforces a safety limit or includes an AI model, and
-        plans may change.
+        Everything on this page ran in simulation; nothing has run on a robot yet, and plans may
+        change.
       </p>
     </div>
 
@@ -471,7 +471,7 @@ const cycle = [
             </td>
             <td>
               <strong>Met</strong> {milestone.date}. An independent Core 0.2 implementation, written
-              clean-room from the frozen bundle alone, passed all 25 Gate 2 cases
+              clean-room by a separate AI coding agent from the frozen bundle alone, passed all 25 Gate 2 cases
               (<a href={roadmapSnapshot.gate2Runs}>runs</a>, <a href={specs.gate2Evidence}>evidence</a>)
             </td>
           </tr>
@@ -509,10 +509,11 @@ const cycle = [
 
     <h2>Physical robots</h2>
     <p>
-      Running RoboLang against real hardware is outside the current scope of the project. The supported
-      package cannot do it: its simulations are symbolic and run in one process. The ROS 2 and
-      humanoid backends run only in physics simulators and are not authorized for hardware; physical
-      mode needs a written safety case and an explicit owner decision first. The older prototype code
+      Physical execution is the project's current horizon (H4), and it is earned in steps: a written
+      safety case, the low-energy bench pilot and an explicit owner authorization come first. Until
+      then the installed package cannot drive a robot: its simulations are symbolic and run in one
+      process. The ROS 2, humanoid and Isaac OS backends run only in physics simulators and are not
+      authorized for hardware. The older prototype code
       in the repository has never been validated against a robot. Please do not connect RoboLang to
       physical equipment.
     </p>
