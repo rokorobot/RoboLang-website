@@ -579,6 +579,17 @@ a.button.secondary:hover {
   font-size: clamp(3.25rem, 1.25rem + 6vw, 7.25rem);
 }
 
+.hero-tagline {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-cond);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--paper-ink);
+}
+
 .hero .lede {
   color: var(--paper-ink);
 }
