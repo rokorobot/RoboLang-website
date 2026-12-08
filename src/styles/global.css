@@ -291,15 +291,18 @@ th,
 
 .status-banner p {
   margin: 0;
+  padding: 0.4rem 1rem;
+  text-align: center;
+  white-space: normal;
 }
 
-.status-banner .track {
-  display: inline-block;
-  padding-block: 0.4rem;
+.status-banner a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .status-banner .track,
   .ticker .track {
     animation: ticker 60s linear infinite;
   }
