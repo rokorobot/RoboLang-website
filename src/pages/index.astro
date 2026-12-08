@@ -71,7 +71,7 @@ const capabilities = [
 
 <Base
   title="RoboLang: a common language for robotic tasks"
-  description="RoboLang is an open-source, robot-independent language for robotic tasks. Declare a goal, validate the task, and run it in a deterministic symbolic simulation that succeeds only when the goal is verified. Not for real hardware."
+  description="RoboLang is an open-source, robot-independent language for robotic tasks. Declare a goal, validate the task, and run it in a deterministic symbolic simulation that succeeds only when the goal is verified."
 >
   <section slot="head" class="hero" aria-labelledby="hero-title">
     <div class="wrap">
@@ -188,8 +188,8 @@ const capabilities = [
       <div class="sh">
         <h2 id="how">How a task flies</h2>
         <p class="lede">
-          Nothing it does reaches a robot. Every stage is static or symbolic, and each one can stop the
-          task with a clear message.
+          Every stage is deterministic, and each one can stop a malformed or unreachable task with a
+          clear message.
         </p>
       </div>
       <div class="problem">
@@ -236,7 +236,7 @@ const capabilities = [
         <li>
           <span class="dot dot--done" aria-hidden="true">✓</span>
           <p class="syslabel">Verify</p>
-          <h3>Goal or nothing</h3>
+          <h3>Goal verified</h3>
           <p>Success means every <code>goal</code> condition is true in the final world. A missed goal fails the run.</p>
           <p><code>SUCCEEDED · FAILED (S301)</code></p>
         </li>
@@ -291,13 +291,13 @@ const capabilities = [
         <p class="lede">
           Distribution {versions.distribution} is on <a href={PYPI_URL}>PyPI</a>. It installs one
           command, <code>robolang</code>, needs Python {versions.pythonMinimum} or newer and has no other
-          dependencies. Nothing it does reaches a robot.
+          dependencies.
         </p>
       </div>
       <div class="board">
         <div class="board-head">
           <h3 class="wide">Capabilities</h3>
-          <p class="syslabel">6 available · 2 experimental, simulation only</p>
+          <p class="syslabel">6 available · 2 experimental</p>
         </div>
         <div class="table-scroll" tabindex="0" role="region" aria-label="Capabilities">
           <table>
