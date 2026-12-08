@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 
 <Base
   title="Language Reference"
-  description="Where RoboLang is specified: the language 1.1 to 2.4 specifications, grammars, Task and Mission IR schemas, simulation semantics, the goal bridge and the experimental Core 0.1 and 0.2 contracts, each linked at a fixed version in the core repository."
+  description="Where RoboLang is specified: the language 1.1 to 2.8 specifications, grammars, Task and Mission IR schemas, simulation semantics, the goal bridge and the experimental Core 0.1 and 0.2 contracts, each linked at a fixed version in the core repository."
 >
   <PageHead slot="head" index="03" label="Language Reference" title="Language reference">
     The specifications live in the RoboLang core repository. This page points to them at a fixed version and gives a short orientation.
@@ -136,6 +136,40 @@ import Base from '../layouts/Base.astro';
       </p>
     </li>
     <li class="card">
+      <h3><a href={specs.language25}>Language specification 2.5</a></h3>
+      <p>
+        What 2.5 adds: one optional trigger on a mission's <code>repeat</code>, after its bounds:
+        <code>every D [from T]</code> starts a run at a time and then every <code>D</code>, and
+        <code>on message_received "CH"</code> starts one for each accepted message. Each trigger starts
+        one bounded run.
+      </p>
+    </li>
+    <li class="card">
+      <h3><a href={specs.language26}>Language specification 2.6</a></h3>
+      <p>
+        What 2.6 adds: <code>let NAME = EXPRESSION;</code> with <code>+ - * /</code> on values of one
+        kind, exact units and the uncertainty carried along; message templates such as
+        <code>"case_2 weighs {'{w}'}"</code>; and <code>message_received … as NAME</code> to pass on
+        the text of a message.
+      </p>
+    </li>
+    <li class="card">
+      <h3><a href={specs.language27}>Language specification 2.7</a></h3>
+      <p>
+        What 2.7 adds: days in front of a time (<code>tomorrow 06:00</code>, <code>+4d 08:00</code>,
+        <code>friday 08:30</code>), the <code>date</code> kind, the unit <code>d</code>, and
+        <code>every N d from DAY TIME</code> in a mission with a bound, resolved in the world clock's zone.
+      </p>
+    </li>
+    <li class="card">
+      <h3><a href={specs.language28}>Language specification 2.8</a></h3>
+      <p>
+        What 2.8 adds: <code>together {'{ … }'} and {'{ … }'}</code>, 2 to 8 branches on one clock, one
+        robot per branch, with an optional <code>else</code> handler. An object passes between branches
+        only as a handoff: a later branch waits until it is in place.
+      </p>
+    </li>
+    <li class="card">
       <h3>Grammars (EBNF)</h3>
       <p>
         The syntactic and lexical grammar in ISO-style EBNF, including the reserved words:
@@ -145,7 +179,9 @@ import Base from '../layouts/Base.astro';
         <a href={specs.grammar17}>1.7</a>, <a href={specs.grammar18}>1.8</a>,
         <a href={specs.grammar19}>1.9</a>, <a href={specs.grammar20}>2.0</a>,
         <a href={specs.grammar21}>2.1</a>, <a href={specs.grammar22}>2.2</a>,
-        <a href={specs.grammar23}>2.3</a> and <a href={specs.grammar24}>2.4</a>.
+        <a href={specs.grammar23}>2.3</a>, <a href={specs.grammar24}>2.4</a>,
+        <a href={specs.grammar25}>2.5</a>, <a href={specs.grammar26}>2.6</a>,
+        <a href={specs.grammar27}>2.7</a> and <a href={specs.grammar28}>2.8</a>.
       </p>
     </li>
     <li class="card">
@@ -157,8 +193,9 @@ import Base from '../layouts/Base.astro';
         <a href={specs.irSchema14}>1.4</a>, <a href={specs.irSchema15}>1.5</a>,
         <a href={specs.irSchema16}>1.6</a>, <a href={specs.irSchema17}>1.7</a>,
         <a href={specs.irSchema18}>1.8</a>, <a href={specs.irSchema19}>1.9</a>,
-        <a href={specs.irSchema110}>1.10</a>, <a href={specs.irSchema111}>1.11</a> and
-        <a href={specs.irSchema112}>1.12</a>, and
+        <a href={specs.irSchema110}>1.10</a>, <a href={specs.irSchema111}>1.11</a>,
+        <a href={specs.irSchema112}>1.12</a>, <a href={specs.irSchema113}>1.13</a>,
+        <a href={specs.irSchema114}>1.14</a> and <a href={specs.irSchema115}>1.15</a>, and
         <a href={specs.missionIr}>Mission IR</a> {versions.missionIr} for files with missions. The
         <a href={specs.irReader}>IR reader</a> defines how <code>--ir</code> reads it back and
         re-validates it.
@@ -182,7 +219,9 @@ import Base from '../layouts/Base.astro';
         <a href={specs.decisionsLang17}>1.7</a>, <a href={specs.decisionsLang18}>1.8</a>,
         <a href={specs.decisionsLang19}>1.9</a>, <a href={specs.decisionsLang20}>2.0</a>,
         <a href={specs.decisionsLang21}>2.1</a>, <a href={specs.decisionsLang22}>2.2</a>,
-        <a href={specs.decisionsLang23}>2.3</a> and <a href={specs.decisionsLang24}>2.4</a>. All of
+        <a href={specs.decisionsLang23}>2.3</a>, <a href={specs.decisionsLang24}>2.4</a>,
+        <a href={specs.decisionsLang25}>2.5</a>, <a href={specs.decisionsLang26}>2.6</a>,
+        <a href={specs.decisionsLang27}>2.7</a> and <a href={specs.decisionsLang28}>2.8</a>. All of
         them are in the <a href={specs.decisionsDir}>decision records</a>.
       </p>
     </li>
@@ -258,7 +297,7 @@ import Base from '../layouts/Base.astro';
     <ul>
       <li>
         A file contains one or more <strong>tasks</strong>, optionally preceded by a version marker
-        such as <code>robolang 2.4;</code>. Without a marker a file is 1.1. From 2.0 a file can also
+        such as <code>robolang 2.8;</code>. Without a marker a file is 1.1. From 2.0 a file can also
         contain <strong>missions</strong>, which repeat its tasks within a hard bound.
       </li>
       <li>
@@ -275,7 +314,8 @@ import Base from '../layouts/Base.astro';
         The <strong>steps</strong> are <code>move</code>, <code>grasp</code>, <code>place</code>,
         <code>inspect</code>, <code>wait</code> and <code>communicate</code>, plus
         <code>measure</code> from 1.6, <code>do</code> (a declared action) from 1.8 and
-        <code>choose</code> from 2.3. From 1.4 a
+        <code>choose</code> from 2.3, <code>let</code> from 2.6 and the <code>together</code> block from
+        2.8. From 1.4 a
         plan can also branch with <code>if</code> / <code>else</code>, nested at most four deep, and
         end a branch with <code>fail</code>; from 1.5 a step can have its own failure handler.
       </li>
@@ -285,7 +325,8 @@ import Base from '../layouts/Base.astro';
         <code>object_at</code>, <code>robot_at</code> and <code>holding</code>. From 1.2 they can be
         combined with <code>and</code>, <code>or</code>, <code>not</code> and parentheses. Later
         versions add comparisons of measured values (1.6), <code>in_state</code> (1.8) and
-        <code>message_received</code> (2.1) and <code>robot_charge</code> (2.4).
+        <code>message_received</code> (2.1), <code>robot_charge</code> (2.4) and comparisons of computed
+        values and dates (2.6, 2.7).
       </li>
       <li>Comments start with <code>//</code> and run to the end of the line.</li>
     </ul>

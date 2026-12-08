@@ -7,8 +7,8 @@
 // the site hard-codes a version or a link into the core repository.
 
 export const CORE_REPO = 'https://github.com/rokorobot/RoboLang';
-export const CORE_COMMIT = '6e2c8233eb308941f9dfe73746caebedc5d16705';
-export const CORE_RELEASE_TAG = 'v0.11.0';
+export const CORE_COMMIT = '9174049da32978ea2bac82750c1712df50dbe636';
+export const CORE_RELEASE_TAG = 'v0.15.0';
 export const CORE_COMMIT_SHORT = CORE_COMMIT.slice(0, 7);
 
 export const PYPI_URL = 'https://pypi.org/project/robolang/';
@@ -16,14 +16,14 @@ export const PYPI_URL = 'https://pypi.org/project/robolang/';
 export const WEBSITE_REPO = 'https://github.com/rokorobot/RoboLang-website';
 
 export const versions = {
-  distribution: '0.11.0',
-  language: '1.1 to 2.4',
-  latestLanguage: '2.4',
-  irSchema: '1.0 to 1.12',
-  missionIr: '1.0 to 1.4',
+  distribution: '0.15.0',
+  language: '1.1 to 2.8',
+  latestLanguage: '2.8',
+  irSchema: '1.0 to 1.15',
+  missionIr: '1.0 to 1.8',
   worldFile: '1.0 to 1.9',
-  runRecord: '1.0 to 1.12',
-  missionRecord: '1.0 to 1.4',
+  runRecord: '1.0 to 1.15',
+  missionRecord: '1.0 to 1.8',
   core: '0.1 and 0.2',
   coreDefault: '0.1',
   pythonMinimum: '3.11',
@@ -44,9 +44,6 @@ export const milestone = {
 export const roadmapSnapshot = {
   date: '8 December 2026',
   commit: 'e0813fb6529d2bde73801e755118c321a34d63c6',
-  // The latest distribution on PyPI at the snapshot date. versions.distribution
-  // stays the release the rest of the site was captured against.
-  latestRelease: '0.15.0',
   release090: `${CORE_REPO}/pull/168`,
   release0100: `${CORE_REPO}/pull/172`,
   release0110: `${CORE_REPO}/pull/190`,
@@ -109,6 +106,10 @@ export const specs = {
   language22: lang('2.2'),
   language23: lang('2.3'),
   language24: lang('2.4'),
+  language25: lang('2.5'),
+  language26: lang('2.6'),
+  language27: lang('2.7'),
+  language28: lang('2.8'),
   languageReference: coreFile('docs/language-reference.md'),
   grammar: coreFile('spec/grammar.ebnf'),
   grammar12: grammar('1.2'),
@@ -124,6 +125,10 @@ export const specs = {
   grammar22: grammar('2.2'),
   grammar23: grammar('2.3'),
   grammar24: grammar('2.4'),
+  grammar25: grammar('2.5'),
+  grammar26: grammar('2.6'),
+  grammar27: grammar('2.7'),
+  grammar28: grammar('2.8'),
   irSchema: ir('1.0'),
   irSchema11: ir('1.1'),
   irSchema12: ir('1.2'),
@@ -137,6 +142,9 @@ export const specs = {
   irSchema110: ir('1.10'),
   irSchema111: ir('1.11'),
   irSchema112: ir('1.12'),
+  irSchema113: ir('1.13'),
+  irSchema114: ir('1.14'),
+  irSchema115: ir('1.15'),
   missionIr: coreFile('spec/mission-ir-v1.0.md'),
   irReader: coreFile('spec/ir-reader-v0.1.md'),
   simulation: coreFile('spec/simulation-v1.0.md'),
@@ -168,6 +176,10 @@ export const specs = {
   decisionsLang22: decision('0044-more-measured-kinds'),
   decisionsLang23: decision('0045-choosing-at-run-time'),
   decisionsLang24: decision('0048-the-robots-own-state'),
+  decisionsLang25: decision('0049-mission-triggers'),
+  decisionsLang26: decision('0052-calculation-and-text'),
+  decisionsLang27: decision('0053-dates-and-days'),
+  decisionsLang28: decision('0054-robots-at-the-same-time'),
   decisionsDir: coreTree('spec/decisions'),
   foundation1Evidence: coreFile('docs/evidence/rl-basic-01-exit-gate.md'),
   gate1Evidence: coreFile('docs/evidence/rl-arch-02-exit-gate.md'),
