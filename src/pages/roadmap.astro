@@ -9,8 +9,7 @@ const snapshotShort = roadmapSnapshot.commit.slice(0, 7);
 const historyUrl = `${CORE_REPO}/commit/${roadmapSnapshot.historyCommit}`;
 const historyShort = roadmapSnapshot.historyCommit.slice(0, 7);
 // File links stay pinned to the release (CORE_COMMIT), as everywhere on the
-// site. docs/LANGUAGE_ROADMAP.md and docs/STRATEGY.md are the same at the
-// release and at the snapshot commit.
+// site; the iteration board and status below are read at the newer snapshot commit.
 const languageRoadmap = specs.languageRoadmap;
 const evolutionRules = specs.languageEvolutionRules;
 
@@ -26,9 +25,12 @@ const iterations = [
   { code: 'I6', gap: 'G-PERCEIVE', direction: 'Perception', adds: 'More measured kinds: fill, confidence, pressure, count', language: '2.2', state: 'ok', status: 'Departed', when: '0.9.0 · 2026-11-18' },
   { code: 'I7', gap: 'G-CHOOSE', direction: 'Perception', adds: 'Properties of robots and locations; choosing the nearest or best', language: '2.3', state: 'ok', status: 'Departed', when: '0.10.0 · 2026-11-24' },
   { code: 'I8', gap: 'G-SELF', direction: 'Autonomy', adds: "The robot's battery as a reading and condition", language: '2.4', state: 'ok', status: 'Departed', when: '0.11.0 · 2026-11-29' },
-  { code: 'I9', gap: 'G-CALC', direction: 'Reasoning', adds: 'Minimal arithmetic, counting and text built from values', language: '2.5', state: 'wait', status: 'Scheduled', when: '—' },
-  { code: 'I10', gap: 'G-CONC', direction: 'Cooperation', adds: 'Several robots acting at the same time', language: '2.6', state: 'wait', status: 'Scheduled', when: '—' },
-  { code: 'I11+', gap: 'I11 to I20', direction: 'Several', adds: 'Triggers and dates, force limits, people nearby, teaching, prediction, and four gaps no activity needs yet', language: '2.7 to 2.16', state: 'off', status: 'Ranked', when: '—' },
+  { code: 'I9', gap: 'G-TRIGGER', direction: 'Autonomy', adds: 'Mission triggers: start a run at a time, every N minutes or on a message', language: '2.5', state: 'ok', status: 'Departed', when: '0.12.0 · 2026-12-06' },
+  { code: 'I10', gap: 'G-CALC', direction: 'Reasoning', adds: 'Calculation and text built from values', language: '2.6', state: 'ok', status: 'Departed', when: '0.13.0 · 2026-12-07' },
+  { code: 'I11', gap: 'G-DATE', direction: 'Reasoning', adds: 'Dates and days: tomorrow, a weekday, every N days', language: '2.7', state: 'ok', status: 'Departed', when: '0.14.0 · 2026-12-07' },
+  { code: 'I12', gap: 'G-CONC', direction: 'Cooperation', adds: 'Several robots acting at the same time, with handoffs', language: '2.8', state: 'ok', status: 'Departed', when: '0.15.0 · 2026-12-07' },
+  { code: 'I13', gap: 'G-PROX', direction: 'Safety', adds: 'People nearby: slow, stop or yield within a distance', language: '2.9', state: 'run', status: 'Boarding', when: '—' },
+  { code: 'I14+', gap: 'I14 to I20', direction: 'Several', adds: 'Force limits, joint lifts, start tolerance, teaching, prediction, and four gaps no activity needs yet', language: '2.10+', state: 'off', status: 'Ranked', when: '—' },
 ];
 
 const cycle = [
@@ -153,8 +155,8 @@ const cycle = [
     </div>
     <p class="board-foot">
       <span>
-        Departed: on PyPI · Scheduled: not started · I11 to I20 were ranked on 24 November 2026 from
-        the activity atlas and are not started
+        Departed: on PyPI · Boarding: in progress · Ranked: not started, ordered from the activity
+        atlas
       </span>
       <a class="signal" href={languageRoadmap}>Language roadmap →</a>
     </p>
@@ -162,12 +164,17 @@ const cycle = [
 
   <div class="prose">
     <p>
-      <strong>Where the iterations stand.</strong> Iterations I1 to I8 are closed. I7, choosing at run
-      time (decision 0045), was accepted on 24 November 2026 with one recorded exception, and is in
-      release <a href={roadmapSnapshot.release0100}>0.10.0</a>. I8, the robot's own state (decision
-      0048), was accepted on 29 November 2026 on benchmark set 13 with errata R10 and R11, every bound
-      met, and is in release <a href={roadmapSnapshot.release0110}>0.11.0</a>. Releases 0.9.0 to 0.11.0 are
-      all on PyPI. I9 (G-CALC) and I10 (G-CONC) are not started.
+      <strong>Where the iterations stand.</strong> Iterations I1 to I12 are closed, and with them all
+      12 of the original near gaps. Since 29 November four iterations departed: mission triggers
+      (2.5, release <a href={roadmapSnapshot.release0120}>0.12.0</a>), calculation and text (2.6,
+      <a href={roadmapSnapshot.release0130}>0.13.0</a>), dates and days (2.7,
+      <a href={roadmapSnapshot.release0140}>0.14.0</a>) and robots acting at the same time (2.8,
+      <a href={roadmapSnapshot.release0150}>0.15.0</a>). Each was accepted on its own pre-registered
+      benchmark set (14 to 17) with every bound met, and all four are on PyPI. A second
+      <a href={roadmapSnapshot.horizonScan2}>horizon scan</a> on 7 December promoted G-PROX, people
+      nearby, to near, so it became I13. Its <a href={roadmapSnapshot.proxProbes}>probe tasks</a> are
+      in, and both models declined all three, as the rules require. Decision record 0055 and RoboLang
+      2.9 are <a href={roadmapSnapshot.decision0055}>in review</a>, not yet accepted.
     </p>
 
     <h2 id="status">Development status, {roadmapSnapshot.date}</h2>
@@ -181,13 +188,13 @@ const cycle = [
       </p>
       <p>
         <strong>Released</strong> means in a distribution on <a href={PYPI_URL}>PyPI</a>, the latest
-        being {versions.distribution}. <strong>Delivered</strong> means merged into the core repository
+        being {roadmapSnapshot.latestRelease}. The rest of this site describes {versions.distribution}. <strong>Delivered</strong> means merged into the core repository
         but not on PyPI. <strong>Approved</strong> means a decision is recorded; it does not authorize
         implementation. <strong>Planned</strong> means the work has not started.
       </p>
     </div>
 
-    <h3>Released, up to {versions.distribution}</h3>
+    <h3>Released, up to {roadmapSnapshot.latestRelease}</h3>
     <div class="table-scroll">
       <table>
         <thead>
@@ -244,6 +251,21 @@ const cycle = [
               <a href={roadmapSnapshot.release0110}>0.11.0</a>, 2026-11-18, 2026-11-24 and 2026-11-29
             </td>
           </tr>
+          <tr>
+            <th scope="row">Language 2.5 to 2.8</th>
+            <td>
+              Iterations I9 to I12 above: mission triggers (2.5), calculation and text (2.6), dates and
+              days (2.7) and <code>together</code>, robots acting at the same time (2.8). Each was accepted
+              on its own pre-registered benchmark set (14 to 17) with every bound met. Task IR up to 1.15,
+              Mission IR up to 1.8.
+            </td>
+            <td>
+              <strong>Released</strong> in <a href={roadmapSnapshot.release0120}>0.12.0</a>,
+              <a href={roadmapSnapshot.release0130}>0.13.0</a>,
+              <a href={roadmapSnapshot.release0140}>0.14.0</a> and
+              <a href={roadmapSnapshot.release0150}>0.15.0</a>, 2026-12-06 to 2026-12-07
+            </td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -286,6 +308,41 @@ const cycle = [
             </td>
           </tr>
           <tr>
+            <th scope="row"><a href={roadmapSnapshot.isaacDecision}>NVIDIA Isaac OS backend</a></th>
+            <td>
+              A third backend: the same tasks run through NVIDIA Isaac OS whole-body control for the
+              Unitree G1, on a rented GPU (decision 0051).
+            </td>
+            <td>
+              <strong>Delivered</strong>, simulation only. Spike passed 2026-12-06;
+              <a href={roadmapSnapshot.isaacPhase3}>phase 3</a> acceptance passed 2026-12-07 (10 of 10
+              walking runs) and the <a href={roadmapSnapshot.isaacK5}>arm-target check</a> passed the same
+              day. Phase 4, grasp and place, is <a href={roadmapSnapshot.isaacPhase4}>prepared</a>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row"><a href={roadmapSnapshot.openModels}>Open-weight model benchmark</a></th>
+            <td>
+              The benchmark run against nine open-weight models, from 4B to 2.8T parameters, alongside
+              the hosted ones (decision 0050).
+            </td>
+            <td>
+              Provider merged and the nine models pre-registered, <strong>approved</strong> 2026-12-07.
+              The pilot and full sweep wait for compute funding
+            </td>
+          </tr>
+          <tr>
+            <th scope="row"><a href={roadmapSnapshot.decision0055}>Language 2.9, people nearby</a></th>
+            <td>
+              Iteration I13 (G-PROX): limits and reactions that depend on people nearby, checked against
+              the controller's envelope like the region limits of 1.7, never enforced by RoboLang.
+            </td>
+            <td>
+              Probes done 2026-12-07. Decision record 0055, benchmark set 18 and a 2.9 build are in
+              review, not accepted
+            </td>
+          </tr>
+          <tr>
             <th scope="row"><a href={roadmapSnapshot.heldout}>Held-out benchmark set</a></th>
             <td>
               At least 50 plain-English requests written by people outside the project, kept private and
@@ -302,8 +359,8 @@ const cycle = [
             <td>
               Decision <strong>approved</strong> 2026-11-29. Steps 1 and 2 done
               (<a href={roadmapSnapshot.benchSteps}>pull request</a>): a bench safety case draft, not
-              signed, a measurement sheet template and authorization 0.2. Physical execution is not
-              authorized: <code>A731</code> stays until the owner signs the bench safety case and a cell
+              signed, a measurement sheet template and authorization 0.2. Next: the owner's standards
+              check and buying the arm. Physical execution is not authorized: <code>A731</code> stays until the owner signs the bench safety case and a cell
               configuration
             </td>
           </tr>
@@ -401,7 +458,10 @@ const cycle = [
               Branching goal correctness at least 90%; false programs on inexpressible tasks at most
               5%, even with the grammar only; Core 0.2 frozen.
             </td>
-            <td><strong>Met</strong> 2026-10-30</td>
+            <td>
+              <strong>Met</strong> 2026-10-30. Extended since through language 2.8, which closed all 12
+              original near gaps
+            </td>
           </tr>
           <tr>
             <th scope="row">H3 Leave the symbolic world</th>
@@ -425,9 +485,10 @@ const cycle = [
               <strong>Current horizon</strong>, started 2026-11-12: a robot-independent
               <a href={roadmapSnapshot.safetyCase}>safety case draft</a> and hazard list, and the
               <a href={roadmapSnapshot.decision0038}>physical-mode authorization design</a> built in
-              simulation. Since then the humanoid backend was accepted in simulation (2026-11-29) and the
+              simulation. Since then the humanoid backend was accepted in simulation (2026-11-29), the
               low-energy bench pilot was approved (2026-11-29, <a href={roadmapSnapshot.decision0047}>decision
-              0047</a>). Physical mode is not authorized
+              0047</a>) and the Isaac OS backend passed its phase 3 acceptance in simulation (2026-12-07).
+              The safety case draft lists 33 hazards. Physical mode is not authorized
             </td>
           </tr>
         </tbody>

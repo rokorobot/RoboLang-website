@@ -42,24 +42,39 @@ export const milestone = {
  * commit pages, never to files at a moving branch.
  */
 export const roadmapSnapshot = {
-  date: '29 November 2026',
-  commit: '61cc9cc41b91b049fae49c582790286fecbf9c45',
+  date: '8 December 2026',
+  commit: 'e0813fb6529d2bde73801e755118c321a34d63c6',
+  // The latest distribution on PyPI at the snapshot date. versions.distribution
+  // stays the release the rest of the site was captured against.
+  latestRelease: '0.15.0',
   release090: `${CORE_REPO}/pull/168`,
   release0100: `${CORE_REPO}/pull/172`,
   release0110: `${CORE_REPO}/pull/190`,
+  release0120: `${CORE_REPO}/pull/210`,
+  release0130: `${CORE_REPO}/pull/211`,
+  release0140: `${CORE_REPO}/pull/216`,
+  release0150: `${CORE_REPO}/pull/222`,
   release030: `${CORE_REPO}/pull/121`,
   gate2Runs: `${CORE_REPO}/pull/119`,
   safetyCase: `${CORE_REPO}/pull/128`,
   decision0038: `${CORE_REPO}/pull/129`,
   g1Proposal: `${CORE_REPO}/pull/173`,
   g1Phase4: `${CORE_REPO}/pull/201`,
+  isaacDecision: `${CORE_REPO}/pull/191`,
+  isaacPhase3: `${CORE_REPO}/pull/221`,
+  isaacK5: `${CORE_REPO}/pull/224`,
+  isaacPhase4: `${CORE_REPO}/pull/226`,
+  openModels: `${CORE_REPO}/pull/220`,
+  horizonScan2: `${CORE_REPO}/pull/227`,
+  proxProbes: `${CORE_REPO}/pull/228`,
+  decision0055: `${CORE_REPO}/pull/229`,
   heldout: `${CORE_REPO}/pull/177`,
   decision0047: `${CORE_REPO}/pull/204`,
   benchSteps: `${CORE_REPO}/pull/205`,
   h3Acceptance: `${CORE_REPO}/pull/90`,
   // The development history (src/data/history.ts) was read at this core commit.
-  historyCommit: '61cc9cc41b91b049fae49c582790286fecbf9c45',
-  developmentSteps: `${CORE_REPO}/pull/206`,
+  historyCommit: 'e0813fb6529d2bde73801e755118c321a34d63c6',
+  developmentSteps: `${CORE_REPO}/pull/230`,
 } as const;
 
 export const LICENSE_NAME = 'Apache-2.0';
