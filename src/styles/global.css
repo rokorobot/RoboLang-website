@@ -848,6 +848,109 @@ a.button.secondary:hover {
   font-size: clamp(3rem, 1.6rem + 5vw, 6.5rem);
 }
 
+/* Vision: the layer between AI and the physical world. */
+.vision-claim {
+  margin: 1.5rem 0 0;
+  max-width: 44rem;
+  font-size: clamp(1.125rem, 0.95rem + 0.8vw, 1.5rem);
+  line-height: 1.45;
+  color: var(--paper-ink);
+}
+
+.layer {
+  margin: 2.5rem 0 0;
+}
+
+.layer-flow {
+  display: grid;
+  gap: 2.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.layer-flow li {
+  position: relative;
+  margin: 0;
+  padding: 1.25rem 1.25rem 1.1rem;
+  background: var(--ink-2);
+  border: 1px solid var(--line-ink);
+}
+
+.layer-flow li + li::before {
+  content: '↓';
+  position: absolute;
+  top: -1.95rem;
+  left: 1.25rem;
+  color: var(--signal);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.layer-flow p {
+  margin: 0;
+}
+
+.layer-name {
+  margin-top: 0.4rem !important;
+  font-family: var(--font-cond);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--paper-ink);
+}
+
+.layer-note {
+  margin-top: 0.5rem !important;
+  font-size: 0.8125rem;
+  color: var(--mute);
+}
+
+.layer-core {
+  border-color: var(--signal) !important;
+}
+
+.layer-core .layer-name {
+  color: var(--signal);
+}
+
+.layer-future {
+  border-style: dashed !important;
+}
+
+.layer figcaption {
+  margin-top: 0.9rem;
+}
+
+.vision-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 2rem;
+}
+
+.vision-foot .lede {
+  margin: 0;
+}
+
+@media (min-width: 48rem) {
+  .layer-flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .layer-flow li + li::before {
+    content: '→';
+    top: 50%;
+    left: -1.75rem;
+    transform: translateY(-50%);
+  }
+}
+
 /* Numbered pathway. */
 .path {
   position: relative;
