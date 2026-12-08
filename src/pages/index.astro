@@ -291,7 +291,7 @@ const capabilities = [
         <p class="lede">
           Distribution {versions.distribution} is on <a href={PYPI_URL}>PyPI</a>. It installs one
           command, <code>robolang</code>, needs Python {versions.pythonMinimum} or newer and has no other
-          dependencies. Nothing it does reaches a robot.
+          dependencies, except <code>tzdata</code> on Windows. Nothing it does reaches a robot.
         </p>
       </div>
       <div class="board">
